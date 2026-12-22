@@ -279,9 +279,15 @@
           Featured Projects
         </h2>
       </div>
-      <p class="text-zinc-400 text-sm md:text-base max-w-md">
-        Production-grade AI platforms, RAG chatbots, NLP transformers, and environmental ML pipelines.
-      </p>
+      <div class="flex flex-col items-start md:items-end gap-3">
+        <p class="text-zinc-400 text-sm md:text-base max-w-md md:text-right">
+          Production-grade AI platforms, RAG chatbots, NLP transformers, and environmental ML pipelines.
+        </p>
+        <button id="toggle-projects-btn-top" type="button" class="hidden px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-zinc-200 hover:bg-white/12 hover:text-white transition-all inline-flex items-center gap-1.5 cursor-pointer">
+          <span>Show Less</span>
+          <iconify-icon icon="solar:alt-arrow-up-linear" class="w-3.5 h-3.5"></iconify-icon>
+        </button>
+      </div>
     </div>
 
     <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -340,16 +346,22 @@
         </h2>
       </div>
 
-      <!-- Filter Pills -->
-      <div id="cert-filters" class="flex flex-wrap gap-2">
-        <button type="button" class="cert-filter-btn active" data-filter="all">All</button>
-        <button type="button" class="cert-filter-btn" data-filter="ieee">IEEE</button>
-        <button type="button" class="cert-filter-btn" data-filter="infosys">Infosys</button>
-        <button type="button" class="cert-filter-btn" data-filter="mongodb">MongoDB</button>
-        <button type="button" class="cert-filter-btn" data-filter="gaotek">GAOTek</button>
-        <button type="button" class="cert-filter-btn" data-filter="udemy">Udemy</button>
-        <button type="button" class="cert-filter-btn" data-filter="bentley">Bentley</button>
-        <button type="button" class="cert-filter-btn" data-filter="others">Others</button>
+      <!-- Filter Pills + Top Show Less -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="cert-filters" class="flex flex-wrap gap-2">
+          <button type="button" class="cert-filter-btn active" data-filter="all">All</button>
+          <button type="button" class="cert-filter-btn" data-filter="ieee">IEEE</button>
+          <button type="button" class="cert-filter-btn" data-filter="infosys">Infosys</button>
+          <button type="button" class="cert-filter-btn" data-filter="mongodb">MongoDB</button>
+          <button type="button" class="cert-filter-btn" data-filter="gaotek">GAOTek</button>
+          <button type="button" class="cert-filter-btn" data-filter="udemy">Udemy</button>
+          <button type="button" class="cert-filter-btn" data-filter="bentley">Bentley</button>
+          <button type="button" class="cert-filter-btn" data-filter="others">Others</button>
+        </div>
+        <button id="toggle-certs-btn-top" type="button" class="hidden px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-zinc-200 hover:bg-white/12 hover:text-white transition-all inline-flex items-center gap-1.5 cursor-pointer">
+          <span>Show Less</span>
+          <iconify-icon icon="solar:alt-arrow-up-linear" class="w-3.5 h-3.5"></iconify-icon>
+        </button>
       </div>
     </div>
 

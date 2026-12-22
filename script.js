@@ -199,6 +199,7 @@ async function loadProjects() {
     let projectsExpanded = false;
     const toggleWrap = document.getElementById("projects-toggle-wrap");
     const toggleBtn = document.getElementById("toggle-projects-btn");
+    const toggleBtnTop = document.getElementById("toggle-projects-btn-top");
     const toggleLabel = document.getElementById("toggle-projects-label");
     const toggleIcon = document.getElementById("toggle-projects-icon");
 
@@ -250,23 +251,26 @@ async function loadProjects() {
           const remaining = projects.length - PROJECTS_INITIAL_LIMIT;
           toggleLabel.textContent = projectsExpanded ? "Show Less Projects" : `View More Projects (${remaining} more)`;
           toggleIcon.setAttribute("icon", projectsExpanded ? "solar:alt-arrow-up-linear" : "solar:alt-arrow-down-linear");
+          if (toggleBtnTop) toggleBtnTop.classList.toggle("hidden", !projectsExpanded);
         } else {
           toggleWrap.classList.add("hidden");
+          if (toggleBtnTop) toggleBtnTop.classList.add("hidden");
         }
       }
     };
 
     render();
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        projectsExpanded = !projectsExpanded;
-        render();
-        if (!projectsExpanded) {
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    }
+    const handleProjectsToggle = () => {
+      projectsExpanded = !projectsExpanded;
+      render();
+      if (!projectsExpanded) {
+        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    if (toggleBtn) toggleBtn.addEventListener("click", handleProjectsToggle);
+    if (toggleBtnTop) toggleBtnTop.addEventListener("click", handleProjectsToggle);
   } catch (err) {
     console.error("Error loading projects.json:", err);
   }
@@ -284,6 +288,7 @@ async function loadCertificates() {
 
     const toggleWrap = document.getElementById("certs-toggle-wrap");
     const toggleBtn = document.getElementById("toggle-certs-btn");
+    const toggleBtnTop = document.getElementById("toggle-certs-btn-top");
     const toggleLabel = document.getElementById("toggle-certs-label");
     const toggleIcon = document.getElementById("toggle-certs-icon");
 
@@ -298,23 +303,26 @@ async function loadCertificates() {
             ? "Show Less Certificates"
             : `View More Certificates (${remaining} more)`;
           toggleIcon.setAttribute("icon", certsExpanded ? "solar:alt-arrow-up-linear" : "solar:alt-arrow-down-linear");
+          if (toggleBtnTop) toggleBtnTop.classList.toggle("hidden", !certsExpanded);
         } else {
           toggleWrap.classList.add("hidden");
+          if (toggleBtnTop) toggleBtnTop.classList.add("hidden");
         }
       }
     };
 
     renderView();
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        certsExpanded = !certsExpanded;
-        renderView();
-        if (!certsExpanded) {
-          document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    }
+    const handleCertsToggle = () => {
+      certsExpanded = !certsExpanded;
+      renderView();
+      if (!certsExpanded) {
+        document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    if (toggleBtn) toggleBtn.addEventListener("click", handleCertsToggle);
+    if (toggleBtnTop) toggleBtnTop.addEventListener("click", handleCertsToggle);
 
     initCertificateFilters(certs, (filtered) => {
       currentFilteredCerts = filtered;
