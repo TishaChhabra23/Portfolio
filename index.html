@@ -41,54 +41,75 @@
   </div>
 
   <!-- Fixed Glass Header -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 backdrop-blur-md bg-[#09090b]/60 border-b border-white/5 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5 text-lg md:text-xl tracking-tight font-medium hover:opacity-80 transition-opacity font-geist text-white">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
-      Tisha Chhabra
-    </a>
-
-    <nav class="hidden lg:flex items-center gap-8 text-sm font-normal text-zinc-400">
-      <a href="#about" class="hover:text-white transition-colors">About</a>
-      <a href="#research" class="hover:text-white transition-colors">Research</a>
-      <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-      <a href="#experience" class="hover:text-white transition-colors">Experience</a>
-      <a href="#certificates" class="hover:text-white transition-colors">Certificates</a>
-      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-    </nav>
-
-    <div class="flex items-center gap-3">
-      <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="hidden sm:inline-flex items-center gap-2 text-sm font-normal transition-colors px-4 py-2 backdrop-blur-sm border rounded-full text-zinc-300 hover:text-white bg-black/50 border-zinc-700/50">
-        <iconify-icon icon="solar:download-minimalistic-linear" class="w-4 h-4"></iconify-icon>
-        Resume
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-12 py-4 sm:py-5 backdrop-blur-md bg-[#09090b]/75 border-b border-white/5">
+    <div class="flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2 text-base sm:text-lg md:text-xl tracking-tight font-medium hover:opacity-80 transition-opacity font-geist text-white shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+        Tisha Chhabra
       </a>
 
-      <!-- Animated Pill CTA -->
-      <button id="open-recruiter-modal-btn" type="button" class="group relative inline-flex cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.15,0.83,0.66,1)] hover:-translate-y-[2px] shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden font-normal tracking-tight bg-[#09090b]/80 backdrop-blur-md border rounded-full px-5 py-2.5 items-center justify-center text-sm hover:text-white text-zinc-200 border-zinc-700/80">
-        <span class="relative z-10 flex items-center gap-2 transition-all duration-500 ease-out group-hover:translate-y-8 group-hover:opacity-0 group-hover:blur-md">
-          <iconify-icon icon="solar:magic-stick-3-linear" class="w-4 h-4 text-emerald-400"></iconify-icon>
-          Role Fit AI
-        </span>
-        <span class="absolute inset-0 z-10 flex items-center justify-center gap-2 transition-all duration-300 ease-in-out -translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none opacity-0 blur-md">
-          Analyze Fit
-          <iconify-icon icon="solar:arrow-right-linear" class="w-4 h-4"></iconify-icon>
-        </span>
-        <span aria-hidden="true" class="absolute bottom-0 left-1/2 h-[1px] w-[70%] -translate-x-1/2 transition-all duration-700 opacity-0 group-hover:opacity-80 bg-gradient-to-r from-transparent via-neutral-200 to-transparent rounded-full blur-[2px]"></span>
-        <span aria-hidden="true" class="absolute inset-0 opacity-0 group-hover:opacity-60 transition-all duration-700 pointer-events-none bg-gradient-to-t from-white/20 via-white/10 to-transparent rounded-full"></span>
-      </button>
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-normal text-zinc-400">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#research" class="hover:text-white transition-colors">Research</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#certificates" class="hover:text-white transition-colors">Certificates</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="hidden sm:inline-flex items-center gap-2 text-sm font-normal transition-colors px-4 py-2 backdrop-blur-sm border rounded-full text-zinc-300 hover:text-white bg-black/50 border-zinc-700/50">
+          <iconify-icon icon="solar:download-minimalistic-linear" class="w-4 h-4"></iconify-icon>
+          Resume
+        </a>
+
+        <!-- Animated Pill CTA -->
+        <button id="open-recruiter-modal-btn" type="button" class="group relative inline-flex cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.15,0.83,0.66,1)] hover:-translate-y-[2px] shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden font-normal tracking-tight bg-[#09090b]/80 backdrop-blur-md border rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 items-center justify-center text-xs sm:text-sm hover:text-white text-zinc-200 border-zinc-700/80 shrink-0">
+          <span class="relative z-10 flex items-center gap-1.5 sm:gap-2 transition-all duration-500 ease-out group-hover:translate-y-8 group-hover:opacity-0 group-hover:blur-md">
+            <iconify-icon icon="solar:magic-stick-3-linear" class="w-4 h-4 text-emerald-400"></iconify-icon>
+            Role Fit AI
+          </span>
+          <span class="absolute inset-0 z-10 flex items-center justify-center gap-2 transition-all duration-300 ease-in-out -translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none opacity-0 blur-md">
+            Analyze Fit
+            <iconify-icon icon="solar:arrow-right-linear" class="w-4 h-4"></iconify-icon>
+          </span>
+          <span aria-hidden="true" class="absolute bottom-0 left-1/2 h-[1px] w-[70%] -translate-x-1/2 transition-all duration-700 opacity-0 group-hover:opacity-80 bg-gradient-to-r from-transparent via-neutral-200 to-transparent rounded-full blur-[2px]"></span>
+          <span aria-hidden="true" class="absolute inset-0 opacity-0 group-hover:opacity-60 transition-all duration-700 pointer-events-none bg-gradient-to-t from-white/20 via-white/10 to-transparent rounded-full"></span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0">
+          <iconify-icon id="mobile-menu-icon" icon="solar:hamburger-menu-linear" class="w-5 h-5"></iconify-icon>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-menu" class="lg:hidden hidden flex-col gap-1 pt-4 pb-2 mt-3 border-t border-white/10 text-sm text-zinc-300">
+      <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">About</a>
+      <a href="#research" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Research</a>
+      <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Projects</a>
+      <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Experience</a>
+      <a href="#certificates" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Certificates</a>
+      <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition-colors">Contact</a>
+      <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="sm:hidden mt-2 px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white inline-flex items-center gap-2">
+        <iconify-icon icon="solar:download-minimalistic-linear" class="w-4 h-4 text-emerald-400"></iconify-icon>
+        Download Resume
+      </a>
+    </nav>
   </header>
 
   <!-- HERO SECTION -->
-  <main class="relative z-20 container mx-auto px-6 md:px-12 pt-32 pb-16 md:pb-24">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 min-h-[75vh] items-center">
+  <main class="relative z-20 container mx-auto px-4 sm:px-6 md:px-12 pt-24 sm:pt-32 pb-12 md:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 lg:min-h-[75vh] items-center">
       <!-- Left Column -->
-      <div class="flex flex-col gap-8 lg:pr-6 text-left">
-        <div class="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-zinc-300 [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="flex flex-col gap-6 sm:gap-8 lg:pr-6 text-left">
+        <div class="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] sm:text-xs text-zinc-300 [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
           MCA Candidate @ CHRIST University • Open to Opportunities
         </div>
 
-        <h1 class="text-5xl sm:text-6xl md:text-7xl leading-[1.08] font-medium tracking-tight font-geist text-white/95 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+        <h1 class="text-4xl sm:text-6xl md:text-7xl leading-[1.08] font-medium tracking-tight font-geist text-white/95 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
           Software Engineer
           <br />
           AI &amp; Deep Learning
@@ -139,7 +160,7 @@
 
       <!-- Right Column: Featured Profile Glass Card -->
       <div class="w-full z-30 relative flex items-center justify-center [animation:animationIn_0.8s_ease-out_0.4s_both] animate-on-scroll">
-        <div class="glass-card w-[292px] lg:w-[360px] aspect-square rotate-[2deg] p-3 transition-all duration-500 ease-out hover:scale-105 hover:rotate-0">
+        <div class="glass-card w-[260px] sm:w-[300px] lg:w-[360px] max-w-full aspect-square sm:rotate-[2deg] p-2.5 sm:p-3 transition-all duration-500 ease-out hover:scale-105 hover:rotate-0">
           <div class="relative w-full h-full rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.7)] bg-zinc-900">
             <img src="./images/my-profile.jpg" alt="Tisha Chhabra" class="absolute inset-0 w-full h-full object-cover opacity-95" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>

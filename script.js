@@ -860,11 +860,37 @@ function initRecruiterFitAnalyzer() {
   }
 }
 
+function initMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-nav-menu");
+  const icon = document.getElementById("mobile-menu-icon");
+  if (!btn || !menu) return;
+
+  const setOpen = (open) => {
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+    btn.setAttribute("aria-expanded", String(open));
+    if (icon) {
+      icon.setAttribute("icon", open ? "solar:close-circle-linear" : "solar:hamburger-menu-linear");
+    }
+  };
+
+  btn.addEventListener("click", () => {
+    const isHidden = menu.classList.contains("hidden");
+    setOpen(isHidden);
+  });
+
+  menu.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+}
+
 // ==========================================
 // 5. BOOTSTRAP APP
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
   window.initInViewAnimations();
+  initMobileMenu();
   loadResume();
   loadProjects();
   loadCertificates();

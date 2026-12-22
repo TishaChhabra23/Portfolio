@@ -776,3 +776,49 @@ body::-webkit-scrollbar {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
+
+/* =====================================================
+   RESPONSIVE REFINEMENTS (MOBILE & TABLET)
+   ===================================================== */
+@media (max-width: 640px) {
+  .recruiter-modal-content {
+    padding: 1.25rem;
+    max-height: 92vh;
+    border-radius: 1.25rem;
+  }
+
+  .recruiter-modal-header .modal-title,
+  .fit-results-header .modal-title {
+    font-size: 1.35rem;
+  }
+
+  .modal-close-btn {
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 32px;
+    height: 32px;
+  }
+
+  .match-item-card {
+    align-items: flex-start;
+  }
+
+  .match-item-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .matched-certs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fit-cta-btn {
+    flex: 1 1 calc(50% - 0.35rem);
+    justify-content: center;
+  }
+
+  .research-doi {
+    word-break: break-word;
+  }
+}
+
