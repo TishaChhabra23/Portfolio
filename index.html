@@ -1,795 +1,531 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="antialiased">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tisha's Portfolio</title>
-
-  <!--
-    - favicon
-  -->
+  <title>Tisha Chhabra — Software Developer &amp; AI Researcher</title>
   <link rel="shortcut icon" href="./images/logo.ico" type="image/x-icon" />
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./style.css?v=3.0" />
+  <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 
-  <!--
-    - google font link
-  -->
+  <!-- Fonts: Geist & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom Lumina Styles -->
+  <link rel="stylesheet" href="./style.css" />
 </head>
+<body class="min-h-screen overflow-x-hidden selection:bg-white/10 font-sans bg-[#09090b] relative text-white">
 
-<body>
-  <!--
-    - #MAIN
-  -->
+  <!-- Ambient WebGL Background (UnicornStudio) -->
+  <div class="aura-background-component fixed top-0 w-full h-screen -z-10 brightness-75" data-alpha-mask="80" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent);">
+    <div class="aura-background-component top-0 w-full -z-10 absolute h-full">
+      <div data-us-project="uFY4IYPs2LU8fWm96Im2" class="absolute w-full h-full left-0 top-0 -z-10"></div>
+      <script type="text/javascript">
+        !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head||document.body).appendChild(i)}}();
+      </script>
+    </div>
+  </div>
 
-  <main>
-    <!--
-      - #SIDEBAR
-    -->
+  <!-- Background Glow Effects -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-[60vh] bg-gradient-to-b from-zinc-400/30 via-zinc-500/5 to-transparent z-10"></div>
+    <div class="absolute top-[10%] left-1/2 -translate-x-1/2 w-48 h-56 blur-[100px] rounded-full z-10 bg-zinc-400/10"></div>
+    <div class="absolute -top-[50vh] w-[150vw] h-[100vh] rounded-[100%] border border-zinc-500/10 shadow-[0_0_120px_rgba(161,161,170,0.1)]"></div>
+    <div class="absolute top-[20vh] w-[120vw] h-[120vh] rounded-[100%] border border-zinc-600/5 shadow-[0_0_80px_rgba(161,161,170,0.05)]"></div>
+    <div class="absolute top-[30%] left-[15%] w-64 h-64 bg-zinc-500/5 blur-[80px] rounded-full"></div>
+    <div class="absolute bottom-[20%] right-[20%] w-80 h-80 blur-[100px] rounded-full bg-zinc-400/5"></div>
+  </div>
 
-    <aside class="sidebar" data-sidebar>
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="./images/my-profile.jpg" alt="Profile Picture" />
-        </figure>
-        <div class="info-content">
-          <h1 class="name" title="Tisha Chhabra">Tisha Chhabra</h1>
+  <!-- Fixed Glass Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 backdrop-blur-md bg-[#09090b]/60 border-b border-white/5 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5 text-lg md:text-xl tracking-tight font-medium hover:opacity-80 transition-opacity font-geist text-white">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+      Tisha Chhabra
+    </a>
 
-          <p class="title">Software developer</p>
+    <nav class="hidden lg:flex items-center gap-8 text-sm font-normal text-zinc-400">
+      <a href="#about" class="hover:text-white transition-colors">About</a>
+      <a href="#research" class="hover:text-white transition-colors">Research</a>
+      <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+      <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+      <a href="#certificates" class="hover:text-white transition-colors">Certificates</a>
+      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="hidden sm:inline-flex items-center gap-2 text-sm font-normal transition-colors px-4 py-2 backdrop-blur-sm border rounded-full text-zinc-300 hover:text-white bg-black/50 border-zinc-700/50">
+        <iconify-icon icon="solar:download-minimalistic-linear" class="w-4 h-4"></iconify-icon>
+        Resume
+      </a>
+
+      <!-- Animated Pill CTA -->
+      <button id="open-recruiter-modal-btn" type="button" class="group relative inline-flex cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.15,0.83,0.66,1)] hover:-translate-y-[2px] shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden font-normal tracking-tight bg-[#09090b]/80 backdrop-blur-md border rounded-full px-5 py-2.5 items-center justify-center text-sm hover:text-white text-zinc-200 border-zinc-700/80">
+        <span class="relative z-10 flex items-center gap-2 transition-all duration-500 ease-out group-hover:translate-y-8 group-hover:opacity-0 group-hover:blur-md">
+          <iconify-icon icon="solar:magic-stick-3-linear" class="w-4 h-4 text-emerald-400"></iconify-icon>
+          Role Fit AI
+        </span>
+        <span class="absolute inset-0 z-10 flex items-center justify-center gap-2 transition-all duration-300 ease-in-out -translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none opacity-0 blur-md">
+          Analyze Fit
+          <iconify-icon icon="solar:arrow-right-linear" class="w-4 h-4"></iconify-icon>
+        </span>
+        <span aria-hidden="true" class="absolute bottom-0 left-1/2 h-[1px] w-[70%] -translate-x-1/2 transition-all duration-700 opacity-0 group-hover:opacity-80 bg-gradient-to-r from-transparent via-neutral-200 to-transparent rounded-full blur-[2px]"></span>
+        <span aria-hidden="true" class="absolute inset-0 opacity-0 group-hover:opacity-60 transition-all duration-700 pointer-events-none bg-gradient-to-t from-white/20 via-white/10 to-transparent rounded-full"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main class="relative z-20 container mx-auto px-6 md:px-12 pt-32 pb-16 md:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 min-h-[75vh] items-center">
+      <!-- Left Column -->
+      <div class="flex flex-col gap-8 lg:pr-6 text-left">
+        <div class="inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-zinc-300 [animation:animationIn_0.8s_ease-out_0.05s_both] animate-on-scroll">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          MCA Candidate @ CHRIST University • Open to Opportunities
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-      </div>
-
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:chhabratisha9@gmail.com" class="contact-link">chhabratisha9</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+91 9452930413" class="contact-link">+91 9452930413</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="2002-09-23">September 23, 2002</time>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Lucknow, UP, India</address>
-            </div>
-          </li>
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://github.com/TishaChhabra23" class="social-link">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/tisha-chhabra-01a709269?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
-              class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </aside>
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Certificates</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Projects</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-        </ul>
-      </nav>
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about active" data-page="about">
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I am a results-driven Software Developer specializing in building scalable web applications, intelligent
-            AI-integrated platforms, and robust database architectures. With hands-on expertise spanning Python, modern
-            JavaScript, C, and full-stack development, I focus on engineering resilient systems that translate complex
-            technical requirements into high-performance, user-centric software.
-          </p>
-
-          <p>
-            My work centers on bridging advanced algorithmic foundations with clean, intuitive user experiences—ranging
-            from LLM-powered mentoring platforms and NLP text classification models to responsive full-stack solutions.
-            Passionate about software craftsmanship, clean code principles, and continuous technical growth, I thrive in
-            collaborative engineering environments delivering reliable, secure, and production-ready applications.
-          </p>
-        </section>
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-          <h3 class="h3 service-title">What I'm doing</h3>
-
-          <ul class="service-list">
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./images/icon-design.png" alt="AI Projects icon" width="40" />
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">AI Research & Deep Learning</h4>
-
-                <p class="service-item-text">
-                  Published IEEE research author specializing in advanced deep learning architectures (CNNs, EfficientNetV2, Grad-CAM XAI), medical image diagnostics, and LLM-integrated applications.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./images/icon-dev.png" alt="Web development icon" width="40" />
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web Development</h4>
-
-                <p class="service-item-text">
-                  A website built with HTML and CSS offers a clean structure and visually appealing design.
-                  HTML lays out the content, while CSS adds style, spacing, and responsiveness.
-
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./images/icon-app.png" alt="App Development icon" width="40" />
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">App Development</h4>
-
-                <p class="service-item-text">
-                  App development transforms ideas into functional digital solutions with simple, efficient user
-                  interfaces.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./images/icon-data.png" alt="Database Manager icon" width="35" />
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Database Manager</h4>
-
-                <p class="service-item-text">
-                  Skilled in working with multiple database systems including MongoDB, MySQL with an understanding of
-                  data modeling, querying, and efficient data management.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </section>
-
-        <!--
-          - #RECRUITER FIT ANALYZER CTA
-        -->
-        <section class="recruiter-cta-card">
-          <div class="cta-content">
-            <div class="cta-badge">
-              <ion-icon name="sparkles"></ion-icon>
-              <span>AI-Powered Fit Engine</span>
-            </div>
-            <h3 class="h3 cta-title">Role Fit Analyzer</h3>
-            <p class="cta-subtitle">
-              Add your role requirements or job description and get an instant, personalized candidate fit summary.
-            </p>
-          </div>
-
-          <button class="form-btn recruiter-cta-btn" id="open-recruiter-modal-btn" type="button">
-            <ion-icon name="analytics-outline"></ion-icon>
-            <span>Analyze Role Fit</span>
-          </button>
-        </section>
-
-        <!--
-          - #TECHNICAL SKILLS (BENTO SECTION)
-        -->
-        <section class="tech-stack">
-          <h3 class="h3 tech-stack-title">Technical Skills</h3>
-
-          <div id="tech-stack-container" class="tech-stack-container">
-            <!-- Dynamically rendered from resume.json via script.js -->
-          </div>
-        </section>
-
-        <!--
-          - testimonials
-        -->
-        <!--
-          <section class="testimonials">
-            <h3 class="h3 testimonials-title">Testimonials</h3>
-
-            <ul class="testimonials-list has-scrollbar">
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./images/avatar-1.png"
-                      alt="Daniel lewis"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Daniel lewis
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./images/avatar-2.png"
-                      alt="Jessica miller"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Jessica miller
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./images/avatar-3.png"
-                      alt="Emily evans"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Emily evans
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li class="testimonials-item">
-                <div class="content-card" data-testimonials-item>
-                  <figure class="testimonials-avatar-box">
-                    <img
-                      src="./images/avatar-4.png"
-                      alt="Henry william"
-                      width="60"
-                      data-testimonials-avatar
-                    />
-                  </figure>
-
-                  <h4
-                    class="h4 testimonials-item-title"
-                    data-testimonials-title
-                  >
-                    Henry william
-                  </h4>
-
-                  <div class="testimonials-text" data-testimonials-text>
-                    <p>
-                      Richard was hired to create a corporate identity. We were
-                      very pleased with the work done. She has a lot of
-                      experience and is very concerned about the needs of
-                      client. Lorem ipsum dolor sit amet, ullamcous cididt
-                      consectetur adipiscing elit, seds do et eiusmod tempor
-                      incididunt ut laborels dolore magnarels alia.
-                    </p>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </section>
-          -->
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-            <!--
-              <div class="modal-img-wrapper">
-                <figure class="modal-avatar-box">
-                  <img
-                    src="./images/avatar-1.png"
-                    alt="Daniel lewis"
-                    width="80"
-                    data-modal-img
-                  />
-                </figure>
-
-                <img src="./images/icon-quote.png" alt="quote icon" />
-              </div>
-              -->
-            <div class="modal-content">
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <!--
-                  <p>
-                    Richard was hired to create a corporate identity. We were
-                    very pleased with the work done. She has a lot of experience
-                    and is very concerned about the needs of client. Lorem ipsum
-                    dolor sit amet, ullamcous cididt consectetur adipiscing
-                    elit, seds do et eiusmod tempor incididunt ut laborels
-                    dolore magnarels alia.
-                  </p>
-                  -->
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <!--
-          - skills
-        -->
-
-        <section class="clients">
-          <h3 class="h3 clients-title">Skills</h3>
-
-          <ul class="clients-list has-scrollbar">
-            <li class="clients-item">
-              <a href="#">
-                <img src="./images/python.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./images/C.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./images/html.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./images/CSS.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./images/mysql.png" alt="client logo" />
-              </a>
-            </li>
-
-
-          </ul>
-        </section>
-      </article>
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list" data-education-list></ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="newspaper-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Publications & Research</h3>
-          </div>
-
-          <ol class="timeline-list" data-publications-list></ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list" data-experience-list></ol>
-        </section>
-
-        <section class="skill">
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card" data-skills-list></ul>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl leading-[1.08] font-medium tracking-tight font-geist text-white/95 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+          Software Engineer
           <br />
-          <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="download-resume-btn" data-resume-download>
-            <ion-icon name="download-outline"></ion-icon> Download Resume
+          AI &amp; Deep Learning
+          <br />
+          <span class="text-zinc-500">Researcher</span>
+        </h1>
+
+        <p class="text-base md:text-lg text-zinc-400 leading-relaxed max-w-xl [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+          Building scalable full-stack platforms, LLM-powered applications, and peer-reviewed medical AI models—bridging rigorous algorithms with refined glassmorphic interfaces.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+          <a href="#projects" class="group relative inline-flex cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.15,0.83,0.66,1)] hover:-translate-y-[3px] shadow-[0_10px_25px_rgba(0,0,0,0.45)] overflow-hidden font-normal tracking-tight border rounded-full px-7 py-3.5 items-center justify-center text-base hover:text-white text-zinc-200 bg-zinc-900 border-zinc-700/80">
+            <span class="relative z-10 flex items-center gap-2 transition-all duration-500 ease-out group-hover:translate-y-8 group-hover:opacity-0 group-hover:blur-md">
+              Explore Projects
+              <iconify-icon icon="solar:arrow-right-linear" class="w-5 h-5"></iconify-icon>
+            </span>
+            <span class="absolute inset-0 z-10 flex items-center justify-center gap-2 transition-all duration-300 ease-in-out -translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none font-medium opacity-0 blur-md">
+              Explore Projects
+              <iconify-icon icon="solar:arrow-right-linear" class="w-5 h-5 text-white"></iconify-icon>
+            </span>
+            <span aria-hidden="true" class="absolute bottom-0 left-1/2 h-[1px] w-[70%] -translate-x-1/2 transition-all duration-700 opacity-0 group-hover:opacity-80 bg-gradient-to-r from-transparent via-neutral-200 to-transparent rounded-full blur-[2px]"></span>
+            <span aria-hidden="true" class="absolute inset-0 opacity-0 group-hover:opacity-60 transition-all duration-700 pointer-events-none bg-gradient-to-t from-white/20 via-white/10 to-transparent rounded-full"></span>
           </a>
-        </section>
-      </article>
 
-      <!--
-        - #certificates
-      -->
+          <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="px-7 py-3.5 rounded-full border bg-transparent text-base font-normal transition-colors backdrop-blur-sm border-zinc-800 text-zinc-300 hover:bg-zinc-800/50 hover:text-white inline-flex items-center gap-2">
+            <iconify-icon icon="solar:document-text-linear" class="w-5 h-5"></iconify-icon>
+            Download Resume
+          </a>
+        </div>
 
-      <article class="certificates" data-page="certificates">
-        <header>
-          <h2 class="h2 article-title">Certificates</h2>
-        </header>
-
-        <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>IEEE</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Infosys</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>MongoDB</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>GAOTek</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Udemy</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Bentley</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Others</button>
-            </li>
-          </ul>
-
-          <div class="filter-select-box">
-            <button class="filter-select" data-select>
-              <div class="select-value" data-selecct-value>
-                Select category
-              </div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-            </button>
-
-            <ul class="select-list">
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>IEEE</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Infosys</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>MongoDB</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>GAOTek</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Udemy</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Bentley</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Others</button>
-              </li>
-            </ul>
+        <!-- Key Highlights -->
+        <div class="flex flex-col gap-3.5 pt-2 [animation:animationIn_0.8s_ease-out_0.3s_both] animate-on-scroll">
+          <div class="flex items-start gap-3.5 text-base font-normal text-zinc-400">
+            <iconify-icon icon="solar:check-circle-linear" class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0"></iconify-icon>
+            <span><span class="font-medium text-zinc-200">IEEE ICONICA 2026:</span> First Author — 98.92% accuracy Brain MRI CNN benchmark</span>
           </div>
-
-          <ul class="project-list" data-certificates-list></ul>
-        </section>
-      </article>
-
-      <!--
-        - #PROJECTS
-      -->
-
-      <article class="projects" data-page="projects">
-        <header>
-          <h2 class="h2 article-title">Projects</h2>
-        </header>
-
-        <section class="blog-posts">
-          <ul class="blog-posts-list" data-projects-list></ul>
-        </section>
-      </article>
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113898.81898717882!2d80.85966601441857!3d26.84862299444372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="https://formspree.io/f/mgooazno" method="POST" class="form" data-form>
-            <input type="hidden" name="_next" value="https://rohitpvt.github.io/Portfolio/thankyou.html" />
-            <input type="hidden" name="_subject" value="New Portfolio Contact Form Submission" />
-            <input type="hidden" name="_captcha" value="false" />
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input />
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required
-                data-form-input />
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-          </form>
-        </section>
-      </article>
-
-      <!--
-        - #RECRUITER FIT ANALYZER MODAL
-      -->
-      <div class="modal-container recruiter-modal-container" id="recruiter-modal">
-        <div class="recruiter-overlay" id="recruiter-overlay"></div>
-
-        <section class="recruiter-modal-content">
-          <button class="modal-close-btn" id="recruiter-close-btn" aria-label="Close modal">
-            <ion-icon name="close-outline"></ion-icon>
-          </button>
-
-          <!-- State 1: Input -->
-          <div id="recruiter-state-input" class="recruiter-state active">
-            <div class="recruiter-modal-header">
-              <div class="cta-badge">
-                <ion-icon name="sparkles"></ion-icon>
-                <span>Interactive Assessment</span>
-              </div>
-              <h3 class="h3 modal-title">Role Fit Analyzer</h3>
-              <p class="modal-text">
-                Add your job description, required tech stack, or role responsibilities below. The analyzer will evaluate Tisha's background across AI/ML research, full-stack engineering, databases, and IEEE publications to generate a tailored fit breakdown.
-              </p>
-            </div>
-
-            <!-- Quick Presets for 1-Click Evaluation -->
-            <div class="recruiter-presets">
-              <span class="preset-label">Quick test presets:</span>
-              <div class="preset-chips">
-                <button type="button" class="preset-chip" data-preset="aiml">🤖 AI / ML Engineer</button>
-                <button type="button" class="preset-chip" data-preset="fullstack">💻 Full-Stack Developer</button>
-                <button type="button" class="preset-chip" data-preset="frontend">🎨 Frontend & React</button>
-                <button type="button" class="preset-chip" data-preset="backend">🐍 Python & Backend API</button>
-                <button type="button" class="preset-chip" data-preset="datascience">📊 Data Science & Analytics</button>
-                <button type="button" class="preset-chip" data-preset="research">🔬 AI Research & Publications</button>
-              </div>
-            </div>
-
-            <textarea id="recruiter-input" class="form-input recruiter-textarea"
-              placeholder="e.g. Looking for a Python Developer or AI/ML Engineer with experience in Deep Learning (CNNs, PyTorch/TensorFlow), REST APIs, FastAPI/React, MongoDB/MySQL, and modern software development..."></textarea>
-
-            <button class="form-btn recruiter-action-btn" id="recruiter-analyze-btn" type="button">
-              <ion-icon name="sparkles-outline"></ion-icon>
-              <span>Analyze Candidate Fit</span>
-            </button>
+          <div class="flex items-start gap-3.5 text-base font-normal text-zinc-400">
+            <iconify-icon icon="solar:check-circle-linear" class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0"></iconify-icon>
+            <span><span class="font-medium text-zinc-200">Full-Stack &amp; GenAI:</span> React 19, TypeScript, FastAPI, Gemini API, FAISS RAG</span>
           </div>
+          <div class="flex items-start gap-3.5 text-base font-normal text-zinc-400">
+            <iconify-icon icon="solar:check-circle-linear" class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0"></iconify-icon>
+            <span><span class="font-medium text-zinc-200">18+ Credentials:</span> IEEE, MongoDB, Infosys, NIELIT Cloud &amp; MathWorks</span>
+          </div>
+        </div>
+      </div>
 
-          <!-- State 2: Scanner Animation -->
-          <div id="recruiter-state-anim" class="recruiter-state">
-            <div class="ai-scanner">
-              <div class="scanner-glow"></div>
-              <div class="scanner-line"></div>
-              <ion-icon name="aperture-outline" class="scanner-icon"></ion-icon>
+      <!-- Right Column: Featured Profile Glass Card -->
+      <div class="w-full z-30 relative flex items-center justify-center [animation:animationIn_0.8s_ease-out_0.4s_both] animate-on-scroll">
+        <div class="glass-card w-[292px] lg:w-[360px] aspect-square rotate-[2deg] p-3 transition-all duration-500 ease-out hover:scale-105 hover:rotate-0">
+          <div class="relative w-full h-full rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.7)] bg-zinc-900">
+            <img src="./images/my-profile.jpg" alt="Tisha Chhabra" class="absolute inset-0 w-full h-full object-cover opacity-95" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 z-20">
+              <p class="text-sm font-medium text-white font-geist">Tisha Chhabra</p>
+              <p class="text-xs text-zinc-300">Lucknow / Bengaluru, India</p>
             </div>
-            <h3 class="h3 modal-title" id="recruiter-anim-text">Reading role requirements...</h3>
-            <p class="anim-subtext">Evaluating skills, publications, and repository codebases against your criteria</p>
           </div>
-
-          <!-- State 3: Dynamic Results -->
-          <div id="recruiter-state-results" class="recruiter-state has-scrollbar">
-            <!-- Content dynamically generated via script.js -->
-          </div>
-        </section>
+          <div class="glass-highlight"></div>
+        </div>
       </div>
     </div>
   </main>
 
-  <!--
-    - custom js link
-  -->
-  <script src="./script.js?v=3.0"></script>
+  <!-- ABOUT & TECHNICAL CAPABILITIES BENTO -->
+  <section id="about" class="relative z-20 container mx-auto px-6 md:px-12 py-20 border-t border-white/5">
+    <div class="max-w-3xl mb-14 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <span class="text-xs uppercase tracking-widest text-emerald-400 font-medium">About &amp; Capabilities</span>
+      <h2 class="text-3xl md:text-5xl font-medium tracking-tight font-geist text-white mt-3 mb-4">
+        Engineering systems that bridge AI research &amp; production software.
+      </h2>
+      <p class="text-zinc-400 text-base md:text-lg leading-relaxed">
+        I am a results-driven Software Developer specializing in scalable web applications, intelligent AI-integrated platforms, and robust database architectures—translating complex algorithmic requirements into high-performance, user-centric software.
+      </p>
+    </div>
 
-  <!--
-    - ionicon link
-  -->
+    <!-- 4-Card Bento Grid: What I'm Doing -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+      <div class="glass-surface rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+        <div class="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center mb-5 text-emerald-400">
+          <iconify-icon icon="solar:cpu-bolt-linear" class="w-6 h-6"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-medium font-geist text-white mb-2">AI Research &amp; Deep Learning</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Published IEEE author specializing in CNN architectures (EfficientNetV2, Grad-CAM XAI), medical diagnostics, and LLM-integrated systems.
+        </p>
+      </div>
+
+      <div class="glass-surface rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+        <div class="w-11 h-11 rounded-xl bg-blue-400/10 border border-blue-400/20 flex items-center justify-center mb-5 text-blue-400">
+          <iconify-icon icon="solar:code-square-linear" class="w-6 h-6"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-medium font-geist text-white mb-2">Web Development</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Responsive full-stack interfaces built with React 18/19, TypeScript, Tailwind CSS, Vite, and glassmorphic design systems.
+        </p>
+      </div>
+
+      <div class="glass-surface rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+        <div class="w-11 h-11 rounded-xl bg-purple-400/10 border border-purple-400/20 flex items-center justify-center mb-5 text-purple-400">
+          <iconify-icon icon="solar:smartphone-2-linear" class="w-6 h-6"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-medium font-geist text-white mb-2">App Development</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          Transforming ideas into functional digital solutions with clean Android/Kotlin workflows, SQLite/Room persistence, and intuitive UX.
+        </p>
+      </div>
+
+      <div class="glass-surface rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center mb-5 text-amber-400">
+          <iconify-icon icon="solar:database-linear" class="w-6 h-6"></iconify-icon>
+        </div>
+        <h3 class="text-lg font-medium font-geist text-white mb-2">Database &amp; Backend</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          RESTful APIs with FastAPI &amp; Node.js backed by MongoDB Atlas, MySQL, and structured data modeling for reliable querying.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tech Stack & Skill Proficiency (Dynamic from resume.json) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 glass-surface rounded-2xl p-6 md:p-8 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+        <h3 class="text-xl font-medium font-geist text-white mb-6 flex items-center gap-2.5">
+          <iconify-icon icon="solar:layers-minimalistic-linear" class="w-5 h-5 text-emerald-400"></iconify-icon>
+          Technical Stack
+        </h3>
+        <div id="tech-stack-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Populated from resume.json -->
+        </div>
+      </div>
+
+      <div class="glass-surface rounded-2xl p-6 md:p-8 [animation:animationIn_0.8s_ease-out_0.25s_both] animate-on-scroll">
+        <h3 class="text-xl font-medium font-geist text-white mb-6 flex items-center gap-2.5">
+          <iconify-icon icon="solar:chart-2-linear" class="w-5 h-5 text-blue-400"></iconify-icon>
+          Core Proficiency
+        </h3>
+        <ul id="skills-bars-list" class="space-y-4">
+          <!-- Populated from resume.json -->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED IEEE RESEARCH SPOTLIGHT -->
+  <section id="research" class="relative z-20 container mx-auto px-6 md:px-12 py-20 border-t border-white/5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-emerald-400 font-medium">Peer-Reviewed Publication</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight font-geist text-white mt-2">
+          IEEE ICONICA 2026 Research
+        </h2>
+      </div>
+    </div>
+
+    <div id="publication-spotlight" class="glass-card p-6 md:p-10 relative overflow-hidden [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+      <!-- Populated from resume.json -->
+    </div>
+  </section>
+
+  <!-- PROJECTS SHOWCASE -->
+  <section id="projects" class="relative z-20 container mx-auto px-6 md:px-12 py-20 border-t border-white/5">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-blue-400 font-medium">Selected Work</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight font-geist text-white mt-2">
+          Featured Projects
+        </h2>
+      </div>
+      <p class="text-zinc-400 text-sm md:text-base max-w-md">
+        Production-grade AI platforms, RAG chatbots, NLP transformers, and environmental ML pipelines.
+      </p>
+    </div>
+
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated from projects.json -->
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION TIMELINE -->
+  <section id="experience" class="relative z-20 container mx-auto px-6 md:px-12 py-20 border-t border-white/5">
+    <div class="mb-12 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <span class="text-xs uppercase tracking-widest text-emerald-400 font-medium">Background</span>
+      <h2 class="text-3xl md:text-5xl font-medium tracking-tight font-geist text-white mt-2">
+        Experience &amp; Education
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Experience Column -->
+      <div class="glass-surface rounded-2xl p-6 md:p-8 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+        <h3 class="text-xl font-medium font-geist text-white mb-6 flex items-center gap-2.5">
+          <iconify-icon icon="solar:case-minimalistic-linear" class="w-5 h-5 text-emerald-400"></iconify-icon>
+          Experience &amp; Internships
+        </h3>
+        <ol id="experience-timeline" class="relative border-l border-white/10 ml-2.5 space-y-8">
+          <!-- Populated from resume.json -->
+        </ol>
+      </div>
+
+      <!-- Education Column -->
+      <div class="glass-surface rounded-2xl p-6 md:p-8 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+        <h3 class="text-xl font-medium font-geist text-white mb-6 flex items-center gap-2.5">
+          <iconify-icon icon="solar:square-academic-cap-linear" class="w-5 h-5 text-blue-400"></iconify-icon>
+          Education
+        </h3>
+        <ol id="education-timeline" class="relative border-l border-white/10 ml-2.5 space-y-8">
+          <!-- Populated from resume.json -->
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES GALLERY (ALL 18 WITH FILTERING) -->
+  <section id="certificates" class="relative z-20 container mx-auto px-6 md:px-12 py-20 border-t border-white/5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-blue-400 font-medium">Verified Credentials</span>
+        <h2 class="text-3xl md:text-5xl font-medium tracking-tight font-geist text-white mt-2">
+          Certificates <span id="cert-count-badge" class="text-zinc-500 text-2xl md:text-3xl font-normal">(18)</span>
+        </h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="cert-filters" class="flex flex-wrap gap-2">
+        <button type="button" class="cert-filter-btn active" data-filter="all">All</button>
+        <button type="button" class="cert-filter-btn" data-filter="ieee">IEEE</button>
+        <button type="button" class="cert-filter-btn" data-filter="infosys">Infosys</button>
+        <button type="button" class="cert-filter-btn" data-filter="mongodb">MongoDB</button>
+        <button type="button" class="cert-filter-btn" data-filter="gaotek">GAOTek</button>
+        <button type="button" class="cert-filter-btn" data-filter="udemy">Udemy</button>
+        <button type="button" class="cert-filter-btn" data-filter="bentley">Bentley</button>
+        <button type="button" class="cert-filter-btn" data-filter="others">Others</button>
+      </div>
+    </div>
+
+    <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated from certificates.json -->
+    </div>
+  </section>
+
+  <!-- ROLE FIT CTA BANNER -->
+  <section class="relative z-20 container mx-auto px-6 md:px-12 py-16">
+    <div class="glass-card p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-emerald-400 text-xs font-medium mb-4">
+          <iconify-icon icon="solar:stars-minimalistic-linear" class="w-4 h-4"></iconify-icon>
+          AI-Powered Fit Engine
+        </div>
+        <h2 class="text-2xl md:text-4xl font-medium font-geist text-white mb-3">
+          Evaluating Tisha for an engineering or AI role?
+        </h2>
+        <p class="text-zinc-400 text-base leading-relaxed">
+          Paste your job description or pick a role preset to generate a tailored alignment score, matched competencies, prioritized projects, and relevant IEEE credentials.
+        </p>
+      </div>
+      <button id="open-recruiter-modal-btn-2" type="button" class="shrink-0 px-7 py-3.5 rounded-full bg-white text-[#09090b] font-medium text-base hover:bg-zinc-200 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2 cursor-pointer">
+        <iconify-icon icon="solar:chart-square-linear" class="w-5 h-5"></iconify-icon>
+        Launch Role Fit Analyzer
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="relative z-20 container mx-auto px-6 md:px-12 py-20 border-t border-white/5">
+    <div class="mb-12 [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+      <span class="text-xs uppercase tracking-widest text-emerald-400 font-medium">Get in Touch</span>
+      <h2 class="text-3xl md:text-5xl font-medium tracking-tight font-geist text-white mt-2">
+        Contact
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <!-- Contact Info + Optional Map -->
+      <div class="lg:col-span-2 flex flex-col gap-6 [animation:animationIn_0.8s_ease-out_0.15s_both] animate-on-scroll">
+        <div class="glass-surface rounded-2xl p-6 space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 shrink-0">
+              <iconify-icon icon="solar:letter-linear" class="w-5 h-5"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Email</p>
+              <a href="mailto:chhabratisha9@gmail.com" class="text-sm md:text-base text-zinc-200 hover:text-white transition-colors">chhabratisha9@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 shrink-0">
+              <iconify-icon icon="solar:phone-linear" class="w-5 h-5"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Phone</p>
+              <a href="tel:+919452930413" class="text-sm md:text-base text-zinc-200 hover:text-white transition-colors">+91 9452930413</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 shrink-0">
+              <iconify-icon icon="solar:map-point-linear" class="w-5 h-5"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-zinc-500">Location</p>
+              <p class="text-sm md:text-base text-zinc-200">Lucknow, UP, India</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/TishaChhabra23" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300 hover:text-white hover:border-white/25 transition-all inline-flex items-center gap-1.5">
+                <iconify-icon icon="mdi:github" class="w-4 h-4"></iconify-icon>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/tisha-chhabra-01a709269?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300 hover:text-white hover:border-white/25 transition-all inline-flex items-center gap-1.5">
+                <iconify-icon icon="mdi:linkedin" class="w-4 h-4"></iconify-icon>
+                LinkedIn
+              </a>
+            </div>
+
+            <!-- Optional Map Toggle -->
+            <button id="toggle-map-btn" type="button" class="px-3.5 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300 hover:text-white hover:border-white/25 transition-all inline-flex items-center gap-1.5 cursor-pointer">
+              <iconify-icon icon="solar:map-linear" class="w-4 h-4 text-emerald-400"></iconify-icon>
+              <span id="toggle-map-label">Show Map</span>
+            </button>
+          </div>
+
+          <div id="optional-map-container" class="map-collapse">
+            <div class="rounded-xl overflow-hidden border border-white/10 bg-zinc-900">
+              <iframe
+                title="Lucknow Location Map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113898.81898717882!2d80.85966601441857!3d26.84862299444372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                class="w-full h-64 grayscale invert contrast-125 opacity-85"
+                loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-3 glass-surface rounded-2xl p-6 md:p-8 [animation:animationIn_0.8s_ease-out_0.2s_both] animate-on-scroll">
+        <h3 class="text-xl font-medium font-geist text-white mb-6">Send a Message</h3>
+        <form action="https://formspree.io/f/mgooazno" method="POST" class="space-y-5" data-form>
+          <input type="hidden" name="_next" value="https://rohitpvt.github.io/Portfolio/thankyou.html" />
+          <input type="hidden" name="_subject" value="New Portfolio Contact Form Submission" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" name="fullname" placeholder="Full name" required data-form-input class="w-full px-4 py-3.5 rounded-xl bg-[#131316] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white/30 transition-colors" />
+            <input type="email" name="email" placeholder="Email address" required data-form-input class="w-full px-4 py-3.5 rounded-xl bg-[#131316] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white/30 transition-colors" />
+          </div>
+
+          <textarea name="message" rows="5" placeholder="Your Message" required data-form-input class="w-full px-4 py-3.5 rounded-xl bg-[#131316] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white/30 transition-colors resize-none"></textarea>
+
+          <button type="submit" disabled data-form-btn class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#09090b] font-medium text-sm hover:bg-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer">
+            <iconify-icon icon="solar:plain-linear" class="w-4 h-4"></iconify-icon>
+            <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 bg-[#09090b] py-10 px-6 md:px-12 relative z-20">
+    <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+      <p>&copy; 2026 Tisha Chhabra. Built with Lumina Creative design system.</p>
+      <div class="flex items-center gap-6">
+        <a href="#about" class="hover:text-zinc-300 transition-colors">About</a>
+        <a href="#projects" class="hover:text-zinc-300 transition-colors">Projects</a>
+        <a href="#certificates" class="hover:text-zinc-300 transition-colors">Certificates</a>
+        <a href="./assets/Tisha_Chhabra_Resume.pdf" download class="hover:text-zinc-300 transition-colors">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROLE FIT ANALYZER MODAL -->
+  <div class="recruiter-modal-container" id="recruiter-modal">
+    <div class="recruiter-overlay" id="recruiter-overlay"></div>
+
+    <section class="recruiter-modal-content">
+      <button class="modal-close-btn" id="recruiter-close-btn" aria-label="Close modal">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+
+      <!-- State 1: Input -->
+      <div id="recruiter-state-input" class="recruiter-state active">
+        <div class="recruiter-modal-header">
+          <div class="cta-badge">
+            <ion-icon name="sparkles"></ion-icon>
+            <span>Interactive Assessment</span>
+          </div>
+          <h3 class="modal-title">Role Fit Analyzer</h3>
+          <p class="modal-text">
+            Add your job description, required tech stack, or role responsibilities below. The analyzer will evaluate Tisha's background across AI/ML research, full-stack engineering, databases, and IEEE publications to generate a tailored fit breakdown.
+          </p>
+        </div>
+
+        <div class="recruiter-presets">
+          <span class="preset-label">Quick test presets:</span>
+          <div class="preset-chips">
+            <button type="button" class="preset-chip" data-preset="aiml">AI / ML Engineer</button>
+            <button type="button" class="preset-chip" data-preset="fullstack">Full-Stack Developer</button>
+            <button type="button" class="preset-chip" data-preset="frontend">Frontend &amp; React</button>
+            <button type="button" class="preset-chip" data-preset="backend">Python &amp; Backend API</button>
+            <button type="button" class="preset-chip" data-preset="datascience">Data Science &amp; Analytics</button>
+            <button type="button" class="preset-chip" data-preset="research">AI Research &amp; Publications</button>
+          </div>
+        </div>
+
+        <textarea id="recruiter-input" class="recruiter-textarea" placeholder="e.g. Looking for a Python Developer or AI/ML Engineer with experience in Deep Learning (CNNs, PyTorch/TensorFlow), REST APIs, FastAPI/React, MongoDB/MySQL..."></textarea>
+
+        <button class="recruiter-action-btn" id="recruiter-analyze-btn" type="button">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>Analyze Candidate Fit</span>
+        </button>
+      </div>
+
+      <!-- State 2: Scanner Animation -->
+      <div id="recruiter-state-anim" class="recruiter-state">
+        <div class="ai-scanner">
+          <div class="scanner-glow"></div>
+          <div class="scanner-line"></div>
+          <ion-icon name="aperture-outline" class="scanner-icon"></ion-icon>
+        </div>
+        <h3 id="recruiter-anim-text">Reading role requirements...</h3>
+        <p class="anim-subtext">Evaluating skills, publications, and repository codebases against your criteria</p>
+      </div>
+
+      <!-- State 3: Dynamic Results -->
+      <div id="recruiter-state-results" class="recruiter-state"></div>
+    </section>
+  </div>
+
+  <!-- Ionicons for Role Fit Analyzer & Timeline -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-</body>
 
+  <!-- Custom Lumina Logic -->
+  <script src="./script.js"></script>
+</body>
 </html>

@@ -1,464 +1,347 @@
 "use strict";
 
-// element toggle function
-const elementToggleFunc = function (elem) {
-  elem.classList.toggle("active");
-};
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-if (sidebarBtn) {
-  sidebarBtn.addEventListener("click", function () {
-    elementToggleFunc(sidebar);
-  });
-}
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  if (modalContainer) modalContainer.classList.toggle("active");
-  if (overlay) overlay.classList.toggle("active");
-};
-
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-  testimonialsItem[i].addEventListener("click", function () {
-    if (modalImg) {
-      modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-      modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    }
-    if (modalTitle) {
-      modalTitle.innerHTML = this.querySelector(
-        "[data-testimonials-title]"
-      ).innerHTML;
-    }
-    if (modalText) {
-      modalText.innerHTML = this.querySelector(
-        "[data-testimonials-text]"
-      ).innerHTML;
-    }
-    testimonialsModalFunc();
-  });
-}
-
-// add click event to modal close button
-if (modalCloseBtn) modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-if (overlay) overlay.addEventListener("click", testimonialsModalFunc);
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-if (select) {
-  select.addEventListener("click", function () {
-    elementToggleFunc(this);
-  });
-}
-
-// filter function for certificates (queries items dynamically so JSON loaded items are always matched)
-const filterFunc = function (selectedValue) {
-  const filterItems = document.querySelectorAll("[data-filter-item]");
-  for (let i = 0; i < filterItems.length; i++) {
-    const category = (filterItems[i].dataset.category || "").toLowerCase();
-    if (selectedValue === "all" || selectedValue === category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
+// ==========================================
+// 1. SCROLL REVEAL ANIMATION OBSERVER
+// ==========================================
+(function () {
+  if (!window.__inViewIO) {
+    window.__inViewIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate");
+            window.__inViewIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    );
   }
-};
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    if (selectValue) selectValue.innerText = this.innerText;
-    if (select) elementToggleFunc(select);
-    filterFunc(selectedValue);
-  });
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-for (let i = 0; i < filterBtn.length; i++) {
-  filterBtn[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    if (selectValue) selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-    if (lastClickedBtn) lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-  });
-}
-
-// contact form variables (keep existing)
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field (keep existing validation)
-if (form && formInputs && formBtn) {
-  for (let i = 0; i < formInputs.length; i++) {
-    formInputs[i].addEventListener("input", function () {
-      // check form validation
-      if (form.checkValidity()) {
-        formBtn.removeAttribute("disabled");
-      } else {
-        formBtn.setAttribute("disabled", "");
-      }
+  window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+    document.querySelectorAll(selector).forEach((el) => {
+      window.__inViewIO.observe(el);
     });
-  }
-
-  // form submission handler
-  form.addEventListener("submit", function (e) {
-    // Show loading state
-    const originalContent = formBtn.innerHTML;
-    formBtn.innerHTML =
-      '<ion-icon name="hourglass-outline"></ion-icon><span>Sending...</span>';
-    formBtn.disabled = true;
-
-    // Let the form submit naturally to Formspree
-    // After 2 seconds, show success message
-    setTimeout(() => {
-      formBtn.innerHTML =
-        '<ion-icon name="checkmark-circle"></ion-icon><span>Message Sent!</span>';
-
-      // Reset form and button after 3 seconds
-      setTimeout(() => {
-        form.reset();
-        formBtn.innerHTML = originalContent;
-        formBtn.disabled = false;
-      }, 3000);
-    }, 2000);
-  });
-}
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
-  });
-}
+  };
+})();
 
 // ==========================================
-// DYNAMIC DATA LOADERS (JSON FETCHING)
+// 2. DYNAMIC DATA LOADERS (JSON FETCHING)
 // ==========================================
 
-// 1. Load Resume (Education, Experience, Skills)
-const loadResume = async function () {
+async function loadResume() {
   try {
     const res = await fetch("./resume.json?t=" + Date.now());
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+    if (!res.ok) throw new Error("Failed to load resume.json");
     const data = await res.json();
     window.globalResume = data;
 
-    // Render Education
-    const educationList = document.querySelector("[data-education-list]");
-    if (educationList && data.education) {
-      educationList.innerHTML = data.education
-        .map(
-          (edu) => `
-        <li class="timeline-item">
-          <h4 class="h4 timeline-item-title">${edu.title}</h4>
-          <span>${edu.duration}</span>
-          <p class="timeline-text">${edu.description}</p>
-        </li>
-      `
-        )
-        .join("");
-    }
+    renderTechStack(data.tech_stack || {});
+    renderSkillBars(data.skills || []);
+    renderPublicationSpotlight(data.publications || []);
+    renderTimeline(document.getElementById("experience-timeline"), data.experience || [], "emerald");
+    renderTimeline(document.getElementById("education-timeline"), data.education || [], "blue");
+  } catch (err) {
+    console.error("Error loading resume.json:", err);
+  }
+}
 
-    // Helper function to render rich timeline items (supports badges, highlights, links, etc.)
-    const renderTimelineItem = (item) => {
-      let extra = "";
-      if (item.subheading) {
-        extra += `<p class="timeline-text"><i><b>${item.subheading}</b></i></p>`;
-      }
-      if (item.paperTitle) {
-        extra += `<p class="timeline-text" style="color: #fff; font-size: 14px; margin-top: 4px;"><i><b>"${item.paperTitle}"</b></i></p>`;
-      }
-      if (item.authors) {
-        extra += `<p class="timeline-text" style="margin-top: 4px;"><small style="color: var(--light-gray-70)"><b>Authors:</b> ${item.authors}${item.affiliation ? ` (${item.affiliation})` : ""}</small></p>`;
-      }
-      if (item.conference) {
-        extra += `<p class="timeline-text"><small style="color: var(--light-gray-70)"><b>Published in:</b> ${item.conference}${item.paperId ? ` — ${item.paperId}` : ""}</small></p>`;
-      }
-      if (item.badges && Array.isArray(item.badges)) {
-        extra += `<div class="timeline-badges">` +
-          item.badges.map((b) => `<span class="timeline-badge">${b}</span>`).join("") +
-          `</div>`;
-      }
-      if (item.description) {
-        extra += `<p class="timeline-text">${item.description}</p>`;
-      }
-      if (item.highlights && Array.isArray(item.highlights)) {
-        extra += `<ul class="timeline-highlights">` +
-          item.highlights
+function renderTechStack(techStack) {
+  const container = document.getElementById("tech-stack-container");
+  if (!container) return;
+
+  container.innerHTML = Object.entries(techStack)
+    .map(
+      ([category, items]) => `
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+        <h4 class="text-xs uppercase tracking-wider text-zinc-400 mb-3 font-medium">${category}</h4>
+        <div class="flex flex-wrap gap-2">
+          ${items
             .map(
-              (h) => `<li><span class="highlight-bullet">▹</span><span>${h}</span></li>`
+              (item) =>
+                `<span class="px-2.5 py-1 rounded-full text-xs bg-white/[0.04] border border-white/10 text-zinc-200">${item}</span>`
             )
-            .join("") +
-          `</ul>`;
-      }
-      if (item.projects && Array.isArray(item.projects)) {
-        extra += item.projects
+            .join("")}
+        </div>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function renderSkillBars(skills) {
+  const list = document.getElementById("skills-bars-list");
+  if (!list) return;
+
+  list.innerHTML = skills
+    .map(
+      (skill) => `
+      <li>
+        <div class="flex items-center justify-between text-sm mb-1.5">
+          <span class="text-zinc-200 font-medium">${skill.name}</span>
+          <span class="text-zinc-400 text-xs">${skill.value}%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-blue-400" style="width: ${skill.value}%"></div>
+        </div>
+      </li>
+    `
+    )
+    .join("");
+}
+
+function renderPublicationSpotlight(publications) {
+  const container = document.getElementById("publication-spotlight");
+  if (!container || !publications.length) return;
+
+  const pub = publications[0];
+  container.innerHTML = `
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs uppercase tracking-widest text-emerald-400 font-medium">${pub.title}</span>
+        <span class="text-xs text-zinc-400 px-3 py-1 rounded-full bg-white/5 border border-white/10">${pub.duration}</span>
+      </div>
+
+      <div>
+        <h3 class="text-xl md:text-2xl font-medium font-geist text-white leading-snug mb-2">
+          ${pub.paperTitle}
+        </h3>
+        <p class="text-sm text-zinc-400">${pub.conference} &bull; ${pub.paperId}</p>
+        <p class="text-sm text-zinc-300 mt-1">${pub.authors} <span class="text-zinc-500">(${pub.affiliation})</span></p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        ${(pub.badges || [])
           .map(
-            (proj, idx) => `
-          ${idx > 0 ? "<br>" : ""}
-          <p class="timeline-text"><i><b>${proj.name}</b></i></p>
-          <p class="timeline-text">${proj.description}</p>
+            (b) =>
+              `<span class="px-3 py-1 rounded-full text-xs bg-emerald-400/10 border border-emerald-400/25 text-emerald-300">${b}</span>`
+          )
+          .join("")}
+      </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-zinc-300">
+        ${(pub.highlights || [])
+          .map(
+            (h) => `
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <iconify-icon icon="solar:check-circle-linear" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></iconify-icon>
+            <span>${h}</span>
+          </li>
         `
           )
-          .join("");
-      }
-      if (item.links && Array.isArray(item.links)) {
-        extra += `<div class="timeline-action-links">` +
-          item.links
-            .map(
-              (l) => `
-            <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="timeline-link-btn">
-              <ion-icon name="${l.icon || 'link-outline'}"></ion-icon>
-              <span>${l.label}</span>
-            </a>
-          `
-            )
-            .join("") +
-          `</div>`;
+          .join("")}
+      </ul>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        ${(pub.links || [])
+          .map(
+            (link) => `
+          <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs md:text-sm text-zinc-200 hover:bg-white/10 hover:border-white/25 transition-all inline-flex items-center gap-2">
+            <ion-icon name="${link.icon || "open-outline"}"></ion-icon>
+            <span>${link.label}</span>
+          </a>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderTimeline(listEl, items, accentColor) {
+  if (!listEl) return;
+  const dotClass = accentColor === "emerald" ? "bg-emerald-400 shadow-[0_0_10px_#34d399]" : "bg-blue-400 shadow-[0_0_10px_#60a5fa]";
+
+  listEl.innerHTML = items
+    .map((item) => {
+      let nestedProjectsHTML = "";
+      if (item.projects && Array.isArray(item.projects)) {
+        nestedProjectsHTML = `
+          <ul class="mt-3 space-y-2.5 pl-3 border-l border-white/10">
+            ${item.projects
+              .map(
+                (p) => `
+              <li>
+                <p class="text-sm font-medium text-zinc-200">${p.name}</p>
+                <p class="text-xs text-zinc-400 leading-relaxed">${p.description}</p>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        `;
       }
 
       return `
-      <li class="timeline-item">
-        <h4 class="h4 timeline-item-title">${item.title}</h4>
-        <span>${item.duration}</span>
-        ${extra}
-      </li>
-    `;
-    };
-
-    // Render Publications & Research
-    const publicationsList = document.querySelector("[data-publications-list]");
-    if (publicationsList && data.publications) {
-      publicationsList.innerHTML = data.publications
-        .map(renderTimelineItem)
-        .join("");
-    }
-
-    // Render Experience
-    const experienceList = document.querySelector("[data-experience-list]");
-    if (experienceList && data.experience) {
-      experienceList.innerHTML = data.experience
-        .map(renderTimelineItem)
-        .join("");
-    }
-
-    // Render Skills
-    const skillsList = document.querySelector("[data-skills-list]");
-    if (skillsList && data.skills) {
-      skillsList.innerHTML = data.skills
-        .map(
-          (skill) => `
-        <li class="skills-item">
-          <div class="title-wrapper">
-            <h5 class="h5">${skill.name}</h5>
-            <data value="${skill.value}">${skill.value}%</data>
-          </div>
-          <div class="skill-progress-bg">
-            <div class="skill-progress-fill" style="width: ${skill.value}%"></div>
-          </div>
+        <li class="pl-6 relative">
+          <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full ${dotClass}"></span>
+          <span class="text-xs text-zinc-500 font-medium">${item.duration}</span>
+          <h4 class="text-base font-medium font-geist text-white mt-0.5">${item.title}</h4>
+          ${item.subheading ? `<p class="text-xs text-emerald-400 mt-0.5">${item.subheading}</p>` : ""}
+          ${item.description ? `<p class="text-sm text-zinc-400 leading-relaxed mt-1.5">${item.description}</p>` : ""}
+          ${nestedProjectsHTML}
         </li>
-      `
-        )
-        .join("");
-    }
+      `;
+    })
+    .join("");
+}
 
-    // Render Technical Skills (Categorized Bento Cards on Home Page)
-    const techStackContainer = document.getElementById("tech-stack-container");
-    const categoryIcons = {
-      "programming languages": "code-slash-outline",
-      "ai, deep learning & research": "bulb-outline",
-      "web & frontend development": "globe-outline",
-      "databases & backend": "server-outline",
-      "tools & engineering": "construct-outline"
-    };
-
-    if (techStackContainer && data.tech_stack) {
-      techStackContainer.innerHTML = Object.entries(data.tech_stack)
-        .map(([category, skills]) => {
-          const iconName = categoryIcons[category.toLowerCase().trim()] || "cube-outline";
-          return `
-            <div class="tech-category">
-              <div class="category-header">
-                <div class="category-icon-box">
-                  <ion-icon name="${iconName}"></ion-icon>
-                </div>
-                <h4 class="h4 category-title">${category}</h4>
-              </div>
-              <div class="tech-list">
-                ${skills.map((skill) => `<span class="tech-item">${skill}</span>`).join("")}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    // Update Resume Download button if provided
-    const resumeBtn = document.querySelector("[data-resume-download]");
-    if (resumeBtn && data.resumePdf) {
-      resumeBtn.setAttribute("href", data.resumePdf);
-    }
-    console.log("Resume data loaded successfully");
-  } catch (error) {
-    console.error("Failed to load resume data:", error);
-  }
-};
-
-// 2. Load Certificates
-const loadCertificates = async function () {
-  try {
-    const res = await fetch("./certificates.json?t=" + Date.now());
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-    const certificates = await res.json();
-    window.globalCertificates = certificates;
-
-    const certList = document.querySelector("[data-certificates-list]");
-    if (certList && Array.isArray(certificates)) {
-      certList.innerHTML = certificates
-        .map(
-          (cert) => `
-        <li class="project-item active" data-filter-item data-category="${(
-          cert.category || ""
-        ).toLowerCase()}">
-          <a href="${cert.link}" target="_blank" rel="noopener noreferrer">
-            <figure class="project-img">
-              <div class="project-item-icon-box">
-                <ion-icon name="eye-outline"></ion-icon>
-              </div>
-              <img src="${cert.image}" alt="${cert.title}" loading="lazy" />
-            </figure>
-            <h3 class="project-title">${cert.title}</h3>
-            <p class="project-category">${cert.displayCategory || cert.category}</p>
-          </a>
-        </li>
-      `
-        )
-        .join("");
-
-      // Apply currently selected filter (e.g. "all")
-      const activeFilterBtn = document.querySelector("[data-filter-btn].active");
-      const currentCategory = activeFilterBtn
-        ? activeFilterBtn.innerText.toLowerCase()
-        : "all";
-      filterFunc(currentCategory);
-    }
-    console.log("Certificates data loaded successfully");
-  } catch (error) {
-    console.error("Failed to load certificates data:", error);
-  }
-};
-
-// 3. Load Projects
-const loadProjects = async function () {
+async function loadProjects() {
   try {
     const res = await fetch("./projects.json?t=" + Date.now());
-    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+    if (!res.ok) throw new Error("Failed to load projects.json");
     const projects = await res.json();
     window.globalProjects = projects;
 
-    const projectsList = document.querySelector("[data-projects-list]");
-    if (projectsList && Array.isArray(projects)) {
-      projectsList.innerHTML = projects
-        .map((proj) => {
-          const tagsHtml =
-            proj.tags && Array.isArray(proj.tags)
-              ? `<div class="project-tags">` +
-                proj.tags
-                  .map((tag) => `<span class="project-tag">${tag}</span>`)
-                  .join("") +
-                `</div>`
-              : "";
+    const grid = document.getElementById("projects-grid");
+    if (!grid) return;
 
-          return `
-        <li class="blog-post-item">
-          <a href="${proj.link}" target="_blank" rel="noopener noreferrer">
-            <figure class="blog-banner-box">
-              <img src="${proj.image}" alt="${proj.title}" loading="lazy" />
-            </figure>
-            <div class="blog-content">
-              <div class="blog-meta">
-                <p class="blog-category">${proj.category}</p>
-                <span class="dot"></span>
-                <time datetime="${proj.datetime || ""}">${proj.date}</time>
-              </div>
-              <h3 class="h3 blog-item-title">${proj.title}</h3>
-              <p class="blog-text">${proj.description}</p>
-              <div class="project-card-footer">
-                ${tagsHtml}
-                <div class="project-action-link">
-                  <span>View on GitHub</span>
-                  <ion-icon name="arrow-forward-outline"></ion-icon>
-                </div>
-              </div>
+    grid.innerHTML = projects
+      .map(
+        (proj, idx) => `
+      <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="group glass-surface rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1.5 hover:border-white/25 transition-all duration-300 [animation:animationIn_0.8s_ease-out_${0.08 * (idx + 1)}s_both] animate-on-scroll">
+        <div class="relative h-48 overflow-hidden bg-zinc-900">
+          <img src="${proj.image}" alt="${proj.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e11] via-transparent to-transparent"></div>
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md border border-white/10 text-zinc-200">
+            ${proj.category}
+          </span>
+        </div>
+
+        <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 mb-2">
+              <time datetime="${proj.datetime || ""}">${proj.date}</time>
+              <iconify-icon icon="solar:arrow-right-up-linear" class="w-4 h-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></iconify-icon>
             </div>
-          </a>
-        </li>
-      `;
-        })
-        .join("");
-    }
-    console.log("Projects data loaded successfully");
-  } catch (error) {
-    console.error("Failed to load projects data:", error);
+            <h3 class="text-lg font-medium font-geist text-white group-hover:text-emerald-300 transition-colors mb-2">${proj.title}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed line-clamp-3">${proj.description}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/5">
+            ${(proj.tags || [])
+              .slice(0, 4)
+              .map((tag) => `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.04] border border-white/10 text-zinc-300">${tag}</span>`)
+              .join("")}
+          </div>
+        </div>
+      </a>
+    `
+      )
+      .join("");
+
+    window.initInViewAnimations("#projects-grid .animate-on-scroll");
+  } catch (err) {
+    console.error("Error loading projects.json:", err);
   }
-};
-
-// Initialize all dynamic data loaders and features
-const initApp = function () {
-  loadResume();
-  loadCertificates();
-  loadProjects();
-  initRecruiterFitAnalyzer();
-};
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initApp);
-} else {
-  initApp();
 }
 
-/* =========================================================
-   RECRUITER FIT ANALYZER LOGIC
-   ========================================================= */
+async function loadCertificates() {
+  try {
+    const res = await fetch("./certificates.json?t=" + Date.now());
+    if (!res.ok) throw new Error("Failed to load certificates.json");
+    const certs = await res.json();
+    window.globalCertificates = certs;
+
+    renderCertificates(certs);
+    initCertificateFilters(certs);
+  } catch (err) {
+    console.error("Error loading certificates.json:", err);
+  }
+}
+
+function renderCertificates(certs) {
+  const grid = document.getElementById("certificates-grid");
+  const badge = document.getElementById("cert-count-badge");
+  if (!grid) return;
+
+  if (badge) badge.textContent = `(${certs.length})`;
+
+  grid.innerHTML = certs
+    .map(
+      (cert) => `
+    <a href="${cert.link}" target="_blank" rel="noopener noreferrer" data-category="${(cert.category || "").toLowerCase()}" class="group glass-surface rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1 hover:border-white/25 transition-all duration-300">
+      <div class="relative h-40 overflow-hidden bg-zinc-900">
+        <img src="${cert.image}" alt="${cert.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e11]/90 via-transparent to-transparent"></div>
+        <span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-full text-[11px] bg-black/60 backdrop-blur-md border border-white/10 text-emerald-300">
+          ${cert.displayCategory || cert.category}
+        </span>
+      </div>
+      <div class="p-4 flex items-center justify-between gap-2">
+        <h3 class="text-sm font-medium text-zinc-100 group-hover:text-white line-clamp-2">${cert.title}</h3>
+        <iconify-icon icon="solar:eye-linear" class="w-4 h-4 text-zinc-500 group-hover:text-white shrink-0"></iconify-icon>
+      </div>
+    </a>
+  `
+    )
+    .join("");
+}
+
+function initCertificateFilters(allCerts) {
+  const filterBtns = document.querySelectorAll("#cert-filters .cert-filter-btn");
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filter = btn.getAttribute("data-filter");
+      const filtered =
+        filter === "all"
+          ? allCerts
+          : allCerts.filter((c) => (c.category || "").toLowerCase() === filter);
+
+      renderCertificates(filtered);
+    });
+  });
+}
+
+// ==========================================
+// 3. OPTIONAL MAP & CONTACT FORM
+// ==========================================
+
+function initOptionalMap() {
+  const btn = document.getElementById("toggle-map-btn");
+  const label = document.getElementById("toggle-map-label");
+  const container = document.getElementById("optional-map-container");
+  if (!btn || !container) return;
+
+  btn.addEventListener("click", () => {
+    const isOpen = container.classList.toggle("open");
+    if (label) label.textContent = isOpen ? "Hide Map" : "Show Map";
+  });
+}
+
+function initContactForm() {
+  const form = document.querySelector("[data-form]");
+  const inputs = document.querySelectorAll("[data-form-input]");
+  const submitBtn = document.querySelector("[data-form-btn]");
+  if (!form || !submitBtn) return;
+
+  inputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      if (form.checkValidity()) {
+        submitBtn.removeAttribute("disabled");
+      } else {
+        submitBtn.setAttribute("disabled", "");
+      }
+    });
+  });
+
+  form.addEventListener("submit", () => {
+    submitBtn.setAttribute("disabled", "");
+    const span = submitBtn.querySelector("span");
+    if (span) span.textContent = "Sending...";
+  });
+}
+
+// ==========================================
+// 4. ROLE FIT ANALYZER MODAL
+// ==========================================
+
 function initRecruiterFitAnalyzer() {
-  const openModalBtn = document.getElementById("open-recruiter-modal-btn");
+  const openBtn1 = document.getElementById("open-recruiter-modal-btn");
+  const openBtn2 = document.getElementById("open-recruiter-modal-btn-2");
   const modal = document.getElementById("recruiter-modal");
   const closeBtn = document.getElementById("recruiter-close-btn");
   const overlay = document.getElementById("recruiter-overlay");
@@ -473,7 +356,6 @@ function initRecruiterFitAnalyzer() {
 
   if (!modal) return;
 
-  // Helper for strict word boundary pattern matching
   function hasWord(text, word) {
     if (!text || !word) return false;
     const escaped = word.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
@@ -481,7 +363,6 @@ function initRecruiterFitAnalyzer() {
     return reg.test(text);
   }
 
-  // Presets mapping with 6 distinct domain archetypes
   const presets = {
     aiml: "Looking for an AI / Machine Learning Engineer with strong Python proficiency, experience in Deep Learning (CNNs, PyTorch or TensorFlow), Computer Vision, model benchmarking, and Explainable AI (Grad-CAM). Must understand data preprocessing and neural network architecture design.",
     fullstack: "Seeking a Full-Stack Software Developer proficient in React, modern JavaScript/TypeScript, Python backend (FastAPI/Node.js), REST APIs, database architecture (MongoDB, MySQL), and engineering responsive web interfaces.",
@@ -491,7 +372,6 @@ function initRecruiterFitAnalyzer() {
     research: "Seeking a Computer Science Research Engineer with strong foundations in neural network architectures, medical image classification, empirical evaluation (Macro-AUC, accuracy, sensitivity), and peer-reviewed IEEE publications."
   };
 
-  // Preset chip click events
   presetChips.forEach((chip) => {
     chip.addEventListener("click", () => {
       const type = chip.getAttribute("data-preset");
@@ -502,7 +382,6 @@ function initRecruiterFitAnalyzer() {
     });
   });
 
-  // Modal toggle functionality
   function toggleRecruiterModal() {
     modal.classList.toggle("active");
     if (!modal.classList.contains("active")) {
@@ -519,18 +398,17 @@ function initRecruiterFitAnalyzer() {
     }
   }
 
-  if (openModalBtn) openModalBtn.addEventListener("click", toggleRecruiterModal);
+  if (openBtn1) openBtn1.addEventListener("click", toggleRecruiterModal);
+  if (openBtn2) openBtn2.addEventListener("click", toggleRecruiterModal);
   if (closeBtn) closeBtn.addEventListener("click", toggleRecruiterModal);
   if (overlay) overlay.addEventListener("click", toggleRecruiterModal);
 
-  // Close on Escape key
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal.classList.contains("active")) {
       toggleRecruiterModal();
     }
   });
 
-  // Keyword dictionary for direct competency display
   const keywordDict = {
     "python": "Python",
     "deep learning": "Deep Learning",
@@ -623,7 +501,6 @@ function initRecruiterFitAnalyzer() {
     "cloud": "Cloud Computing"
   };
 
-  // Analyze button trigger
   if (analyzeBtn) {
     analyzeBtn.addEventListener("click", () => {
       if (!textarea) return;
@@ -649,7 +526,7 @@ function initRecruiterFitAnalyzer() {
         textInterval = setInterval(() => {
           i++;
           if (i < texts.length) animText.textContent = texts[i];
-        }, 650);
+        }, 550);
       }
 
       setTimeout(() => {
@@ -657,16 +534,14 @@ function initRecruiterFitAnalyzer() {
         processCandidateFit(input);
         if (stateAnim) stateAnim.classList.remove("active");
         if (stateResults) stateResults.classList.add("active");
-      }, 2300);
+      }, 2000);
     });
   }
 
-  // Processing function with dynamic role track classification, tailored pitch & project scoring
   function processCandidateFit(input) {
     const rawInput = input.trim();
     const lowerInput = rawInput.toLowerCase();
 
-    // 1. Comprehensive Keyword Matching with Word Boundaries
     const matchedKeywords = new Set();
     for (let key in keywordDict) {
       if (hasWord(lowerInput, key)) {
@@ -675,7 +550,6 @@ function initRecruiterFitAnalyzer() {
     }
     const matchesArray = Array.from(matchedKeywords);
 
-    // 2. Identify Role Track & Target Domain with Strict Word Boundaries
     const trackKeywords = {
       aiml: [
         "ai", "artificial intelligence", "machine learning", "ml", "deep learning", "dl",
@@ -729,31 +603,20 @@ function initRecruiterFitAnalyzer() {
     };
 
     const trackScores = {
-      aiml: 0,
-      research: 0,
-      fullstack: 0,
-      frontend: 0,
-      backend: 0,
-      datascience: 0,
-      mobile: 0,
-      cloud_devops: 0,
-      general_swe: 0
+      aiml: 0, research: 0, fullstack: 0, frontend: 0, backend: 0,
+      datascience: 0, mobile: 0, cloud_devops: 0, general_swe: 0
     };
 
     for (let track in trackKeywords) {
       trackKeywords[track].forEach((word) => {
-        if (hasWord(lowerInput, word)) {
-          trackScores[track] += 2;
-        }
+        if (hasWord(lowerInput, word)) trackScores[track] += 2;
       });
     }
 
-    // Composite boost: If both frontend and backend have substantial hits, boost fullstack
     if (trackScores.frontend >= 4 && trackScores.backend >= 4) {
       trackScores.fullstack += 6;
     }
 
-    // Determine primary track
     let primaryTrack = "general_swe";
     let highestScore = 0;
     for (let track in trackScores) {
@@ -763,7 +626,6 @@ function initRecruiterFitAnalyzer() {
       }
     }
 
-    // 3. Smart Dynamic Role Title Detection (Specific patterns + universal extractor)
     const titlePatterns = [
       { pattern: /ai\s*\/\s*ml\s*(engineer|developer|specialist|intern)/i, title: "AI / ML Engineer" },
       { pattern: /machine\s*learning\s*(engineer|developer|specialist|intern)/i, title: "Machine Learning Engineer" },
@@ -782,14 +644,9 @@ function initRecruiterFitAnalyzer() {
       { pattern: /cloud\s*(engineer|specialist|architect)/i, title: "Cloud & Systems Engineer" },
       { pattern: /devops\s*(engineer|specialist)/i, title: "DevOps & Cloud Engineer" },
       { pattern: /mobile\s*(developer|engineer|app\s*developer)/i, title: "Mobile Application Developer" },
-      { pattern: /android\s*(developer|engineer)/i, title: "Android Application Developer" },
-      { pattern: /ios\s*(developer|engineer)/i, title: "iOS Application Developer" },
-      { pattern: /flutter\s*(developer|engineer)/i, title: "Flutter Application Developer" },
-      { pattern: /qa\s*(engineer|analyst|tester)/i, title: "QA & Test Automation Engineer" },
       { pattern: /software\s*development\s*engineer|sde/i, title: "Software Development Engineer (SDE)" },
       { pattern: /software\s*engineer/i, title: "Software Engineer" },
-      { pattern: /software\s*developer/i, title: "Software Developer" },
-      { pattern: /java\s*(developer|engineer)/i, title: "Java & Software Developer" }
+      { pattern: /software\s*developer/i, title: "Software Developer" }
     ];
 
     let detectedRoleTitle = "";
@@ -797,17 +654,6 @@ function initRecruiterFitAnalyzer() {
       if (item.pattern.test(rawInput)) {
         detectedRoleTitle = item.title;
         break;
-      }
-    }
-
-    // Universal title extractor for any role (e.g. "Looking for a Ruby on Rails Developer", "Hiring a Rust Engineer", "Salesforce Consultant")
-    if (!detectedRoleTitle) {
-      const genericTitleMatch = rawInput.match(
-        /(?:looking\s+for\s+(?:an?\s+)?|hiring\s+(?:an?\s+)?|seeking\s+(?:an?\s+)?|position\s*:\s*|role\s*:\s*|job\s*title\s*:\s*|need\s+(?:an?\s+)?|want\s+(?:an?\s+)?)([a-zA-Z0-9#+.\s\/-]{3,35}?(?:developer|engineer|specialist|architect|programmer|consultant|analyst|administrator|intern|lead|manager))/i
-      );
-      if (genericTitleMatch && genericTitleMatch[1]) {
-        const rawTitle = genericTitleMatch[1].trim();
-        detectedRoleTitle = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
       }
     }
 
@@ -826,594 +672,203 @@ function initRecruiterFitAnalyzer() {
       detectedRoleTitle = defaultTitles[primaryTrack] || "Software Engineering Candidate";
     }
 
-    // 4. Comprehensive Tech Catalog (Captures 65+ modern & adjacent technologies)
-    const expandedTechCatalog = [
-      { key: "ruby", label: "Ruby" },
-      { key: "rails", label: "Ruby on Rails" },
-      { key: "ruby on rails", label: "Ruby on Rails" },
-      { key: "rust", label: "Rust" },
-      { key: "golang", label: "Go / GoLang" },
-      { key: "go", label: "GoLang" },
-      { key: "php", label: "PHP" },
-      { key: "laravel", label: "Laravel" },
-      { key: "c#", label: "C#" },
-      { key: "csharp", label: "C#" },
-      { key: ".net", label: ".NET Core" },
-      { key: "asp.net", label: "ASP.NET" },
-      { key: "blazor", label: "Blazor" },
-      { key: "swift", label: "Swift" },
-      { key: "swiftui", label: "SwiftUI" },
-      { key: "kotlin", label: "Kotlin" },
-      { key: "flutter", label: "Flutter" },
-      { key: "dart", label: "Dart" },
-      { key: "scala", label: "Scala" },
-      { key: "elixir", label: "Elixir" },
-      { key: "haskell", label: "Haskell" },
-      { key: "solidity", label: "Solidity" },
-      { key: "web3", label: "Web3" },
-      { key: "salesforce", label: "Salesforce" },
-      { key: "apex", label: "Apex" },
-      { key: "sap", label: "SAP" },
-      { key: "cobol", label: "COBOL" },
-      { key: "mainframe", label: "Mainframe" },
-      { key: "r", label: "R Programming" },
-      { key: "julia", label: "Julia" },
-      { key: "perl", label: "Perl" },
-      { key: "aws", label: "AWS Cloud" },
-      { key: "azure", label: "Microsoft Azure" },
-      { key: "gcp", label: "Google Cloud Platform" },
-      { key: "docker", label: "Docker" },
-      { key: "kubernetes", label: "Kubernetes" },
-      { key: "k8s", label: "Kubernetes" },
-      { key: "terraform", label: "Terraform" },
-      { key: "ansible", label: "Ansible" },
-      { key: "jenkins", label: "Jenkins" },
-      { key: "ci/cd", label: "CI/CD Pipelines" },
-      { key: "graphql", label: "GraphQL" },
-      { key: "grpc", label: "gRPC" },
-      { key: "kafka", label: "Apache Kafka" },
-      { key: "rabbitmq", label: "RabbitMQ" },
-      { key: "redis", label: "Redis" },
-      { key: "postgresql", label: "PostgreSQL" },
-      { key: "postgres", label: "PostgreSQL" },
-      { key: "sqlite", label: "SQLite" },
-      { key: "oracle", label: "Oracle DB" },
-      { key: "cassandra", label: "Cassandra" },
-      { key: "elasticsearch", label: "Elasticsearch" },
-      { key: "snowflake", label: "Snowflake" },
-      { key: "spark", label: "Apache Spark" },
-      { key: "hadoop", label: "Hadoop" },
-      { key: "tableau", label: "Tableau" },
-      { key: "powerbi", label: "Power BI" },
-      { key: "spring", label: "Spring Boot" },
-      { key: "spring boot", label: "Spring Boot" },
-      { key: "angular", label: "Angular" },
-      { key: "vue", label: "Vue.js" },
-      { key: "svelte", label: "Svelte" },
-      { key: "unity", label: "Unity" },
-      { key: "unreal", label: "Unreal Engine" },
-      { key: "figma", label: "Figma" }
-    ];
-
-    const detectedGrowthTools = [];
-    expandedTechCatalog.forEach((t) => {
-      if (hasWord(lowerInput, t.key) && !detectedGrowthTools.includes(t.label)) {
-        detectedGrowthTools.push(t.label);
-      }
-    });
-
-    // 5. Positive Fit Scoring (Always encouraging & confident: 84% - 98%)
-    let matchScorePercentage = 85;
+    let matchScorePercentage = 86;
     const matchCount = matchesArray.length;
-
     if (matchCount > 0) {
-      if (primaryTrack === "aiml") {
-        matchScorePercentage = matchCount >= 5 ? 98 : (matchCount >= 3 ? 94 : 90);
-      } else if (primaryTrack === "research") {
-        matchScorePercentage = matchCount >= 4 ? 98 : (matchCount >= 2 ? 93 : 89);
-      } else if (primaryTrack === "fullstack") {
-        matchScorePercentage = matchCount >= 4 ? 96 : (matchCount >= 2 ? 92 : 88);
-      } else if (primaryTrack === "backend") {
-        matchScorePercentage = matchCount >= 4 ? 95 : (matchCount >= 2 ? 91 : 86);
-      } else if (primaryTrack === "frontend") {
-        matchScorePercentage = matchCount >= 3 ? 94 : 88;
-      } else if (primaryTrack === "datascience") {
-        matchScorePercentage = matchCount >= 3 ? 93 : 87;
-      } else if (primaryTrack === "mobile") {
-        matchScorePercentage = matchCount >= 2 ? 88 : 84;
-      } else if (primaryTrack === "cloud_devops") {
-        matchScorePercentage = matchCount >= 2 ? 88 : 84;
-      } else {
-        matchScorePercentage = matchCount >= 4 ? 90 : (matchCount >= 2 ? 86 : 84);
+      if (primaryTrack === "aiml") matchScorePercentage = matchCount >= 5 ? 98 : matchCount >= 3 ? 94 : 90;
+      else if (primaryTrack === "research") matchScorePercentage = matchCount >= 4 ? 98 : matchCount >= 2 ? 93 : 89;
+      else if (primaryTrack === "fullstack") matchScorePercentage = matchCount >= 4 ? 96 : matchCount >= 2 ? 92 : 88;
+      else if (primaryTrack === "backend") matchScorePercentage = matchCount >= 4 ? 95 : matchCount >= 2 ? 91 : 86;
+      else if (primaryTrack === "frontend") matchScorePercentage = matchCount >= 3 ? 94 : 88;
+      else if (primaryTrack === "datascience") matchScorePercentage = matchCount >= 3 ? 93 : 87;
+      else matchScorePercentage = matchCount >= 4 ? 90 : 86;
+    }
+
+    const pitches = {
+      aiml: {
+        headline: "High-impact technical alignment for AI, Machine Learning, and Deep Learning engineering.",
+        body: "For AI and Machine Learning engineering, Tisha offers verified competency in deep learning architectures, convolutional neural networks, and model explainability. As first author of peer-reviewed IEEE ICONICA 2026 research, she benchmarked EfficientNetV2, DenseNet121, and ResNet50V2, achieving 98.92% accuracy, 0.9999 Macro-AUC, and Grad-CAM visual explainability.",
+        bullets: [
+          "First-author peer-reviewed IEEE research in CNN benchmarking & Grad-CAM XAI.",
+          "Production ML pipeline engineering with TensorFlow/Keras and Scikit-Learn.",
+          "Practical integration of Hugging Face NLP transformers (DistilBERT) and Google Gemini APIs."
+        ]
+      },
+      research: {
+        headline: "Peer-reviewed scientific rigor, empirical benchmarking, and academic presentation track record.",
+        body: "Tisha stands out as a published first author with IEEE ICONICA 2026. She formulated unified classification heads combining dual global pooling (GAP + GMP), categorical label smoothing, and 8-fold test-time augmentation.",
+        bullets: [
+          "First-author peer-reviewed paper indexed in IEEE Xplore (DOI: 10.1109/ICONICA70605.2026.11736701).",
+          "Formal conference presentation and defense of deep learning methodology.",
+          "Deep understanding of convolutional backbones and spatial heatmaps (Grad-CAM)."
+        ]
+      },
+      fullstack: {
+        headline: "Seamless end-to-end full-stack architecture bridging modern UI with robust backends.",
+        body: "Tisha demonstrates comprehensive full-stack execution, bridging React 18/19 and TypeScript frontends with FastAPI and Node.js/Express backends powered by MongoDB Atlas and MySQL.",
+        bullets: [
+          "Frontend mastery in React 18/19, TypeScript, Vite, and responsive Tailwind CSS.",
+          "Backend API design using FastAPI and Node.js/Express with schema modeling.",
+          "Database persistence across MongoDB Atlas and relational MySQL."
+        ]
+      },
+      frontend: {
+        headline: "User-centric modern frontend engineering with refined visual craftsmanship.",
+        body: "Tisha builds responsive, performant interfaces with React 18/19, TypeScript, Tailwind CSS, and modern glassmorphic design systems.",
+        bullets: [
+          "Component architecture in React, TypeScript, and Vite.",
+          "Modern CSS3 styling, glassmorphism, and smooth micro-interactions.",
+          "Responsive cross-device layouts with clean state management."
+        ]
+      },
+      backend: {
+        headline: "Robust API engineering, schema design, and high-performance server logic.",
+        body: "Tisha focuses on designing modular server architectures, clean RESTful endpoints with FastAPI and Node.js, and structured data persistence with MongoDB Atlas and MySQL.",
+        bullets: [
+          "RESTful API architecture using Python (FastAPI) and Node.js/Express.",
+          "Relational & NoSQL database management and querying (MySQL, MongoDB).",
+          "Clean modular routing and cloud database connectivity."
+        ]
+      },
+      datascience: {
+        headline: "Rigorous data analytics, feature modeling, and quantitative validation pipelines.",
+        body: "Tisha pairs data analysis with predictive modeling using LightGBM/XGBoost on 70,000+ environmental sensor records, SHAP Explainable AI, and statistical benchmarking.",
+        bullets: [
+          "Predictive modeling with LightGBM, XGBoost, and SHAP explainability.",
+          "Statistical data analysis across high-dimensional MRI and tabular datasets.",
+          "Rigorous metric benchmarking (ROC-AUC, sensitivity, specificity)."
+        ]
       }
-    } else {
-      // Unlisted / novel stack: High-velocity ramp-up score! Always positive and encouraging
-      matchScorePercentage = detectedGrowthTools.length >= 3 ? 84 : 86;
-    }
+    };
 
-    // 6. Role-Tailored Executive Pitch & Domain Bullet Points
-    let pitchHeadline = "";
-    let pitchBody = "";
-    let domainBulletPoints = [];
-
-    if (matchesArray.length === 0) {
-      // Positive adaptive pitch for novel / unlisted stacks
-      const techDisplay = detectedGrowthTools.length > 0 ? detectedGrowthTools.join(", ") : "your specified technology stack";
-      pitchHeadline = `High-velocity technical adaptability, versatile engineering foundations, and rapid onboarding.`;
-      pitchBody = `For this role, Tisha represents a high-potential, rapidly adaptable software engineer with a rigorous Computer Science foundation. Currently pursuing a Master of Computer Applications (MCA) at CHRIST (Deemed to be University), she has proven versatility spanning low-level systems programming in C, enterprise Object-Oriented design in Java, asynchronous API development in Python (FastAPI), modern frontend engineering in React 19 / TypeScript, and cloud database management. Rather than being constrained to a single tech stack, her deep grasp of Data Structures, Algorithms, and Software Architecture enables her to achieve production-grade velocity on ${techDisplay} with minimal ramp-up time.`;
-      domainBulletPoints = [
-        "Proven multi-language versatility across C, Java, Python, JavaScript, and TypeScript.",
-        "Solid theoretical grounding in Data Structures, Algorithms, and Object-Oriented System Architecture.",
-        "Disciplined learner capable of mastering new frameworks, APIs, and domain tools within days."
-      ];
-    } else if (primaryTrack === "aiml") {
-      pitchHeadline = `High-impact technical alignment for AI, Machine Learning, and Deep Learning engineering.`;
-      pitchBody = `For AI and Machine Learning engineering, Tisha offers verified, high-level competency in deep learning architectures, convolutional neural networks, and model explainability. As first author of peer-reviewed research published by IEEE (ICONICA 2026), she trained and benchmarked advanced CNN backbones (EfficientNetV2, DenseNet121, ResNet50V2), achieving 98.92% accuracy, 0.9999 Macro-AUC, zero false negatives on healthy scans, and Grad-CAM visual explainability. Furthermore, her repository portfolio demonstrates practical deployment with transformer models (DistilBERT), Google Gemini APIs, and gradient boosting (LightGBM/SHAP).`;
-      domainBulletPoints = [
-        "First-author peer-reviewed IEEE research in deep learning CNN benchmark & Grad-CAM XAI.",
-        "Production ML pipeline engineering with TensorFlow/Keras, PyTorch, and Scikit-Learn.",
-        "Practical integration of Hugging Face NLP transformers and Google Gemini LLM APIs."
-      ];
-    } else if (primaryTrack === "research") {
-      pitchHeadline = `Peer-reviewed scientific rigor, empirical benchmarking, and academic presentation track record.`;
-      pitchBody = `For research and R&D roles, Tisha stands out as a published first author with the IEEE International Conference on Next-Gen Intelligent Computing and Applications (ICONICA 2026). She formulated novel classification heads combining global average pooling with max pooling, categorical label smoothing, and 8-fold test-time augmentation, demonstrating disciplined methodology from dataset curation to paper writing and conference defense.`;
-      domainBulletPoints = [
-        "First-author peer-reviewed paper indexed in IEEE Xplore with registered DOI (10.1109/ICONICA70605.2026.11736701).",
-        "Formal conference presentation and defense of deep learning methodology.",
-        "Deep understanding of convolutional backbones, loss functions, and spatial heatmaps (Grad-CAM)."
-      ];
-    } else if (primaryTrack === "fullstack") {
-      pitchHeadline = `Seamless end-to-end full-stack architecture bridging modern UI with robust backends.`;
-      pitchBody = `Tisha demonstrates comprehensive full-stack execution, bridging responsive frontend architectures with high-throughput API services and database persistence. She has built complete production web applications using React 18/19, TypeScript, and modern CSS on the frontend, integrated with FastAPI and Node.js/Express server backends backed by MongoDB Atlas and MySQL database systems.`;
-      domainBulletPoints = [
-        "Frontend mastery in React 18/19, TypeScript, Vite, responsive CSS, and state management.",
-        "Backend API design using FastAPI and Node.js/Express with schema modeling and JWT auth.",
-        "Database persistence design across MongoDB Atlas and relational MySQL."
-      ];
-    } else if (primaryTrack === "frontend") {
-      pitchHeadline = `User-centric modern frontend engineering with state-of-the-art visual craftsmanship.`;
-      pitchBody = `For frontend engineering, Tisha creates elegant, accessible, and performant user interfaces. Her work features modern component architecture in React 18/19 and TypeScript, dynamic styling with CSS3 and Tailwind CSS, and cutting-edge Apple-style liquid glassmorphism. She prioritizes responsive layout engineering, sub-pixel visual fidelity, and clean component state management.`;
-      domainBulletPoints = [
-        "Component architecture in React, TypeScript, and Vite with clean modular structure.",
-        "Advanced CSS3 styling, glassmorphic refraction, and smooth micro-interactions.",
-        "Responsive cross-device layouts with high visual polish and fast load times."
-      ];
-    } else if (primaryTrack === "backend") {
-      pitchHeadline = `Robust API engineering, schema design, and high-performance server logic.`;
-      pitchBody = `For backend development, Tisha focuses on designing modular, scalable server architectures, clean RESTful endpoints, and structured data persistence. She has hands-on experience developing asynchronous backend services with FastAPI and Node.js, engineering data access layers with MongoDB Atlas and MySQL, and integrating secure authentication and third-party microservices.`;
-      domainBulletPoints = [
-        "RESTful API architecture design using Python (FastAPI) and Node.js/Express.",
-        "Relational & NoSQL database management, querying, and schema optimization (MySQL, MongoDB).",
-        "Clean software design, modular service routing, and cloud/local database connectivity."
-      ];
-    } else if (primaryTrack === "datascience") {
-      pitchHeadline = `Rigorous data analytics, feature modeling, and quantitative validation pipelines.`;
-      pitchBody = `Tisha pairs data analysis with predictive machine learning modeling. Her portfolio includes predictive modeling with LightGBM/XGBoost on 70,000+ environmental sensor records, SHAP Explainable AI attribution, and extensive statistical evaluation across high-dimensional medical MRI and tabular datasets using Pandas, NumPy, and Scikit-Learn.`;
-      domainBulletPoints = [
-        "Statistical data modeling with Python, Pandas, NumPy, and Scikit-Learn.",
-        "Feature engineering and gradient boosting with LightGBM, XGBoost, and SHAP explainability.",
-        "Rigorous metric benchmarking including ROC-AUC, sensitivity, specificity, and loss curves."
-      ];
-    } else if (primaryTrack === "mobile") {
-      pitchHeadline = `Native mobile application development grounded in responsive UI and local persistence.`;
-      pitchBody = `Tisha brings hands-on mobile app development experience building Android applications using Android Studio, Java/Kotlin, and SQLite/Room Database for local persistence. Her projects incorporate clean mobile UI flows, responsive layout adaptations, and seamless local data management.`;
-      domainBulletPoints = [
-        "Hands-on Android application development using Java/Kotlin and Android Studio.",
-        "Local database management with SQLite and Room Database architecture.",
-        "Adaptive UI design principles ensuring smooth usability across mobile screen densities."
-      ];
-    } else if (primaryTrack === "cloud_devops") {
-      pitchHeadline = `Certified cloud infrastructure foundations and structured systems integration.`;
-      pitchBody = `Tisha completed a certified Cloud Computing internship with the National Institute of Electronics and IT (NIELIT), focusing on virtualization, cloud service models, and infrastructure management. Combined with Linux shell proficiency and Git version control, she brings disciplined deployment practices to modern development teams.`;
-      domainBulletPoints = [
-        "NIELIT-certified training in cloud infrastructure, virtualization, and deployment models.",
-        "Proficiency with Linux environments, Git/GitHub version control, and cloud-hosted databases (MongoDB Atlas).",
-        "Agile technical adaptability to rapidly master containerization (Docker) and major cloud providers (AWS/GCP)."
-      ];
-    } else {
-      pitchHeadline = `Strong software engineering foundations, object-oriented design, and rapid technical adaptability.`;
-      pitchBody = `Currently pursuing an MCA at CHRIST (Deemed to be University) with a specialization in software engineering, Tisha possesses a solid theoretical and practical foundation in Object-Oriented Programming, Data Structures & Algorithms, and modern application development. Her verified project delivery across multiple programming languages (Python, Java, C, JavaScript) demonstrates disciplined engineering and rapid technical adaptability.`;
-      domainBulletPoints = [
-        "Solid theoretical grounding in Data Structures, Algorithms, and Software Engineering principles.",
-        "Multi-language versatility across Python, Java, C, and modern JavaScript/TypeScript.",
+    const selectedPitch = pitches[primaryTrack] || {
+      headline: "Strong software engineering foundations, object-oriented design, and rapid adaptability.",
+      body: "Currently pursuing an MCA at CHRIST (Deemed to be University), Tisha possesses strong foundations in Object-Oriented Programming, Data Structures & Algorithms, and multi-language delivery across Python, Java, C, and TypeScript.",
+      bullets: [
+        "Solid grounding in Data Structures, Algorithms, and Software Engineering.",
+        "Multi-language versatility across Python, Java, C, and JavaScript/TypeScript.",
         "Proven ability to rapidly learn, architect, and deliver robust software systems."
-      ];
-    }
+      ]
+    };
 
-    // 7. Dynamic Project Prioritization & Scoring
+    // Prioritized Projects
     const scoredProjects = (window.globalProjects || []).map((proj) => {
       let pScore = 0;
-      const text = (
-        proj.title + " " +
-        proj.category + " " +
-        proj.description + " " +
-        (proj.tags || []).join(" ")
-      ).toLowerCase();
-
-      // Check direct keyword hits against project content
+      const text = (proj.title + " " + proj.category + " " + proj.description + " " + (proj.tags || []).join(" ")).toLowerCase();
       for (let key in keywordDict) {
-        if (hasWord(lowerInput, key) && text.includes(key.toLowerCase())) {
-          pScore += 5;
-        }
+        if (hasWord(lowerInput, key) && text.includes(key.toLowerCase())) pScore += 5;
       }
-
-      // Track-specific project boosts
-      if (primaryTrack === "aiml") {
-        if (proj.title.includes("Brain Tumor")) pScore += 24;
-        if (proj.title.includes("Fake News")) pScore += 16;
-        if (proj.title.includes("Career Mentor")) pScore += 12;
-        if (proj.title.includes("LandfillPlume")) pScore += 10;
-        if (proj.title.includes("Study Portal")) pScore += 6;
-      } else if (primaryTrack === "research") {
-        if (proj.title.includes("Brain Tumor")) pScore += 30;
-        if (proj.title.includes("LandfillPlume")) pScore += 16;
-        if (proj.title.includes("Fake News")) pScore += 12;
-        if (proj.title.includes("Study Portal")) pScore += 6;
-      } else if (primaryTrack === "fullstack") {
-        if (proj.title.includes("Career Mentor")) pScore += 26;
-        if (proj.title.includes("Study Portal")) pScore += 22;
-        if (proj.title.includes("Fake News")) pScore += 12;
-        if (proj.title.includes("Brain Tumor")) pScore += 4;
-      } else if (primaryTrack === "frontend") {
-        if (proj.title.includes("Career Mentor")) pScore += 28;
-        if (proj.title.includes("Study Portal")) pScore += 24;
-        if (proj.title.includes("Fake News")) pScore += 8;
-        if (proj.title.includes("Brain Tumor")) pScore += 2;
-      } else if (primaryTrack === "backend") {
-        if (proj.title.includes("Study Portal")) pScore += 26;
-        if (proj.title.includes("Fake News")) pScore += 24;
-        if (proj.title.includes("Career Mentor")) pScore += 20;
-        if (proj.title.includes("LandfillPlume")) pScore += 6;
+      if (primaryTrack === "aiml" || primaryTrack === "research") {
+        if (proj.title.includes("Brain Tumor")) pScore += 25;
+        if (proj.title.includes("Fake News")) pScore += 15;
+      } else if (primaryTrack === "fullstack" || primaryTrack === "frontend") {
+        if (proj.title.includes("Career Mentor")) pScore += 25;
+        if (proj.title.includes("Study Portal")) pScore += 20;
       } else if (primaryTrack === "datascience") {
-        if (proj.title.includes("LandfillPlume")) pScore += 28;
-        if (proj.title.includes("Fake News")) pScore += 18;
-        if (proj.title.includes("Brain Tumor")) pScore += 16;
-        if (proj.title.includes("Career Mentor")) pScore += 6;
-      } else if (primaryTrack === "mobile") {
-        if (proj.title.includes("Career Mentor")) pScore += 20;
-        if (proj.title.includes("Study Portal")) pScore += 18;
-        if (proj.title.includes("Fake News")) pScore += 10;
-      } else if (primaryTrack === "cloud_devops") {
-        if (proj.title.includes("Study Portal")) pScore += 22;
-        if (proj.title.includes("Career Mentor")) pScore += 20;
-        if (proj.title.includes("LandfillPlume")) pScore += 14;
-      } else {
-        // High complexity systems engineering projects
-        if (proj.title.includes("Career Mentor")) pScore += 18;
-        if (proj.title.includes("Study Portal")) pScore += 16;
-        if (proj.title.includes("Brain Tumor")) pScore += 14;
+        if (proj.title.includes("LandfillPlume")) pScore += 25;
       }
-
       return { ...proj, relevanceScore: pScore };
     });
-
     scoredProjects.sort((a, b) => b.relevanceScore - a.relevanceScore);
     const topProjects = scoredProjects.slice(0, 3);
 
-    // 8. Context-Sensitive Research Spotlight (STRICT word boundary checking)
-    const isResearchRelevant = (
-      primaryTrack === "aiml" ||
-      primaryTrack === "research" ||
-      hasWord(lowerInput, "research") ||
-      hasWord(lowerInput, "paper") ||
-      hasWord(lowerInput, "publication") ||
-      hasWord(lowerInput, "ieee") ||
-      hasWord(lowerInput, "iconica") ||
-      hasWord(lowerInput, "cnn") ||
-      hasWord(lowerInput, "cnns") ||
-      hasWord(lowerInput, "deep learning") ||
-      hasWord(lowerInput, "computer vision") ||
-      hasWord(lowerInput, "grad-cam") ||
-      hasWord(lowerInput, "medical imaging")
-    );
+    // Research Spotlight
+    const isResearchRelevant = primaryTrack === "aiml" || primaryTrack === "research" || hasWord(lowerInput, "ieee") || hasWord(lowerInput, "research");
+    const matchedPublication = isResearchRelevant && window.globalResume?.publications?.length ? window.globalResume.publications[0] : null;
 
-    let matchedPublication = null;
-    if (
-      isResearchRelevant &&
-      window.globalResume &&
-      window.globalResume.publications &&
-      window.globalResume.publications.length > 0
-    ) {
-      matchedPublication = window.globalResume.publications[0];
-    }
+    // Matched Certs
+    const matchedCerts = (window.globalCertificates || []).slice(0, 3);
 
-    // 9. Dynamic Certificates Matching
-    const matchedCerts = [];
-    if (window.globalCertificates && Array.isArray(window.globalCertificates)) {
-      window.globalCertificates.forEach((cert) => {
-        const certText = (
-          cert.title + " " +
-          (cert.category || "") + " " +
-          (cert.displayCategory || "")
-        ).toLowerCase();
+    const skillsHTML = matchesArray.length
+      ? `<div class="fit-section"><h4 class="fit-section-title"><ion-icon name="checkmark-done-circle-outline"></ion-icon><span>Directly Matched Competencies (${matchesArray.length})</span></h4><div class="matched-skills-list">${matchesArray.map((kw) => `<span class="matched-skill-chip">${kw}</span>`).join("")}</div></div>`
+      : `<div class="fit-section"><h4 class="fit-section-title"><ion-icon name="flash-outline"></ion-icon><span>Core Engineering Strengths</span></h4><div class="matched-skills-list"><span class="matched-skill-chip transferable">Object-Oriented Design</span><span class="matched-skill-chip transferable">Data Structures &amp; Algorithms</span><span class="matched-skill-chip transferable">RESTful APIs</span><span class="matched-skill-chip transferable">Rapid Tech Adoption</span></div></div>`;
 
-        let certScore = 0;
-        matchesArray.forEach((kw) => {
-          if (certText.includes(kw.toLowerCase())) certScore += 3;
-        });
+    const researchHTML = matchedPublication
+      ? `<div class="fit-section"><h4 class="fit-section-title"><ion-icon name="ribbon-outline"></ion-icon><span>Published IEEE Research Distinction</span></h4><div class="match-research-card"><div class="research-header"><span class="research-badge">IEEE ICONICA 2026</span><span class="research-badge">First Author</span><span class="research-badge">98.92% Accuracy</span></div><h5 class="research-title">"${matchedPublication.paperTitle}"</h5><p class="research-details">${matchedPublication.conference}</p><p class="research-doi">DOI: <a href="${matchedPublication.doiUrl}" target="_blank" rel="noopener noreferrer">${matchedPublication.doi}</a></p></div></div>`
+      : "";
 
-        if (primaryTrack === "aiml" || primaryTrack === "research") {
-          if (certText.includes("ieee") || certText.includes("iconica")) certScore += 12;
-        }
-        if (primaryTrack === "cloud_devops") {
-          if (certText.includes("cloud") || certText.includes("nielit") || certText.includes("network")) certScore += 15;
-        }
-        if (primaryTrack === "backend" || hasWord(lowerInput, "sql") || hasWord(lowerInput, "mongo") || hasWord(lowerInput, "java")) {
-          if (certText.includes("mongodb") || certText.includes("java") || certText.includes("sql")) certScore += 10;
-        }
-        if (hasWord(lowerInput, "network") || hasWord(lowerInput, "blockchain")) {
-          if (certText.includes("network") || certText.includes("blockchain")) certScore += 10;
-        }
+    const projectsHTML = topProjects.length
+      ? `<div class="fit-section"><h4 class="fit-section-title"><ion-icon name="code-slash-outline"></ion-icon><span>Prioritized Projects for ${detectedRoleTitle}</span></h4><div class="matched-projects-grid">${topProjects.map((proj) => `<a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="match-item-card"><img src="${proj.image}" alt="${proj.title}" class="match-item-thumb" /><div class="match-item-info"><h5 class="match-item-title">${proj.title}</h5><span class="match-item-cat">${proj.category}</span><p class="match-item-desc">${proj.description.substring(0, 110)}...</p></div><ion-icon name="arrow-forward-outline" class="match-item-arrow"></ion-icon></a>`).join("")}</div></div>`
+      : "";
 
-        if (certScore > 0) {
-          matchedCerts.push({ ...cert, certScore });
-        }
-      });
+    const certsHTML = matchedCerts.length
+      ? `<div class="fit-section"><h4 class="fit-section-title"><ion-icon name="medal-outline"></ion-icon><span>Key Credentials &amp; Certifications</span></h4><div class="matched-certs-grid">${matchedCerts.map((cert) => `<a href="${cert.link}" target="_blank" rel="noopener noreferrer" class="match-cert-card"><img src="${cert.image}" alt="${cert.title}" class="match-cert-thumb" /><div class="match-cert-info"><span class="match-cert-title">${cert.title}</span><span class="match-cert-issuer">${cert.displayCategory || cert.category}</span></div></a>`).join("")}</div></div>`
+      : "";
 
-      matchedCerts.sort((a, b) => b.certScore - a.certScore);
-    }
-
-    // Growth box HTML (Always shown if adjacent tools or unlisted skills are provided)
-    let growthHTML = "";
-    if (detectedGrowthTools.length > 0) {
-      growthHTML = `
-        <div class="fit-growth-box">
-          <div class="growth-header">
-            <ion-icon name="trending-up-outline"></ion-icon>
-            <span>Accelerated Ramp-Up & Technology Translation</span>
-          </div>
-          <p>
-            Your requirements emphasize <strong>${detectedGrowthTools.join(", ")}</strong>. While Tisha's primary production code focuses on Python, React 19, FastAPI, Node.js, and Deep Learning, her solid computer science foundation (algorithms, system architecture, relational database design) enables accelerated ramp-up to achieve production velocity on these technologies with minimal onboarding friction.
-          </p>
-        </div>
-      `;
-    } else if (matchesArray.length === 0) {
-      const customWords = rawInput.split(/[\s,;/]+/).filter(w => w.length > 2 && !["and", "the", "with", "for", "looking", "hiring", "seeking", "need", "developer", "engineer", "must", "have"].includes(w.toLowerCase()));
-      const customSample = customWords.slice(0, 4).join(", ");
-      growthHTML = `
-        <div class="fit-growth-box">
-          <div class="growth-header">
-            <ion-icon name="trending-up-outline"></ion-icon>
-            <span>High-Velocity Ramp-Up & Adaptability</span>
-          </div>
-          <p>
-            Your description highlights specialized technologies${customSample ? ` including <strong>${customSample}</strong>` : ""}. Tisha's strong Computer Science pedigree—currently pursuing an MCA at CHRIST (Deemed to be University)—equips her with deep foundational mastery in Object-Oriented Design, Data Structures & Algorithms, and distributed system architectures to rapidly attain production velocity on this tech stack.
-          </p>
-        </div>
-      `;
-    }
-
-    // Skills HTML (Direct matches OR Transferable core competencies)
-    let skillsHTML = "";
-    if (matchesArray.length > 0) {
-      skillsHTML = `
-        <div class="fit-section">
-          <h4 class="fit-section-title">
-            <ion-icon name="checkmark-done-circle-outline"></ion-icon>
-            <span>Directly Matched Competencies (${matchesArray.length})</span>
-          </h4>
-          <div class="matched-skills-list">
-            ${matchesArray.map((kw) => `<span class="matched-skill-chip">${kw}</span>`).join("")}
-          </div>
-        </div>
-      `;
-    } else {
-      const transferableSkills = [
-        "Object-Oriented Programming (OOP)",
-        "Data Structures & Algorithms (DSA)",
-        "System Architecture & Modular Design",
-        "Relational & NoSQL Schema Design",
-        "RESTful API Architecture",
-        "Git & GitHub Version Control",
-        "Rapid Framework & Language Adoption",
-        "Agile Full-Lifecycle Delivery"
-      ];
-      skillsHTML = `
-        <div class="fit-section">
-          <h4 class="fit-section-title">
-            <ion-icon name="flash-outline"></ion-icon>
-            <span>Transferable Core Engineering Strengths (${transferableSkills.length})</span>
-          </h4>
-          <div class="matched-skills-list">
-            ${transferableSkills.map((kw) => `<span class="matched-skill-chip transferable">${kw}</span>`).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    // Research Paper Spotlight HTML (Context-Sensitive)
-    let researchHTML = "";
-    if (matchedPublication) {
-      researchHTML = `
-        <div class="fit-section">
-          <h4 class="fit-section-title">
-            <ion-icon name="ribbon-outline"></ion-icon>
-            <span>Published IEEE Research Distinction (Relevant to ${detectedRoleTitle})</span>
-          </h4>
-          <div class="match-research-card">
-            <div class="research-header">
-              <span class="research-badge">IEEE ICONICA 2026</span>
-              <span class="research-badge">First Author</span>
-              <span class="research-badge">98.92% Accuracy</span>
-            </div>
-            <h5 class="research-title">"${matchedPublication.paperTitle}"</h5>
-            <p class="research-details">${matchedPublication.conference}</p>
-            <p class="research-doi">DOI: <a href="${matchedPublication.doiUrl}" target="_blank" rel="noopener noreferrer">${matchedPublication.doi}</a></p>
-            <div class="research-actions">
-              <a href="./assets/Comparative_Analysis_Advanced_CNN_Brain_Tumor_Classification.pdf" target="_blank" rel="noopener noreferrer" class="fit-mini-link">
-                <ion-icon name="document-text-outline"></ion-icon>
-                <span>Read Full Paper (PDF)</span>
-              </a>
-              <a href="https://github.com/TishaChhabra23/Research-Paper.git" target="_blank" rel="noopener noreferrer" class="fit-mini-link">
-                <ion-icon name="logo-github"></ion-icon>
-                <span>GitHub Repository</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // Projects HTML (Ranked specifically for this role!)
-    let projectsHTML = "";
-    if (topProjects.length > 0) {
-      projectsHTML = `
-        <div class="fit-section">
-          <h4 class="fit-section-title">
-            <ion-icon name="code-slash-outline"></ion-icon>
-            <span>Prioritized Projects for ${detectedRoleTitle}</span>
-          </h4>
-          <div class="matched-projects-grid">
-            ${topProjects
-              .map(
-                (proj) => `
-              <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="match-item-card">
-                <img src="${proj.image}" alt="${proj.title}" class="match-item-thumb" />
-                <div class="match-item-info">
-                  <h5 class="match-item-title">${proj.title}</h5>
-                  <span class="match-item-cat">${proj.category}</span>
-                  <p class="match-item-desc">${proj.description.substring(0, 115)}...</p>
-                </div>
-                <ion-icon name="arrow-forward-outline" class="match-item-arrow"></ion-icon>
-              </a>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    // Certificates HTML (Ranked specifically for this role or Foundational Credentials)
-    let certsHTML = "";
-    if (matchedCerts.length > 0) {
-      certsHTML = `
-        <div class="fit-section">
-          <h4 class="fit-section-title">
-            <ion-icon name="medal-outline"></ion-icon>
-            <span>Aligned Credentials & Certifications</span>
-          </h4>
-          <div class="matched-certs-grid">
-            ${matchedCerts.slice(0, 3).map((cert) => `
-              <a href="${cert.link}" target="_blank" rel="noopener noreferrer" class="match-cert-card">
-                <img src="${cert.image}" alt="${cert.title}" class="match-cert-thumb" />
-                <div class="match-cert-info">
-                  <span class="match-cert-title">${cert.title}</span>
-                  <span class="match-cert-issuer">${cert.displayCategory || cert.category}</span>
-                </div>
-              </a>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    } else if (window.globalCertificates && window.globalCertificates.length > 0) {
-      const fallbackCerts = window.globalCertificates.slice(0, 3);
-      certsHTML = `
-        <div class="fit-section">
-          <h4 class="fit-section-title">
-            <ion-icon name="medal-outline"></ion-icon>
-            <span>Foundational Academic & Engineering Credentials</span>
-          </h4>
-          <div class="matched-certs-grid">
-            ${fallbackCerts.map((cert) => `
-              <a href="${cert.link}" target="_blank" rel="noopener noreferrer" class="match-cert-card">
-                <img src="${cert.image}" alt="${cert.title}" class="match-cert-thumb" />
-                <div class="match-cert-info">
-                  <span class="match-cert-title">${cert.title}</span>
-                  <span class="match-cert-issuer">${cert.displayCategory || cert.category}</span>
-                </div>
-              </a>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    // Call to action buttons
-    const ctaHTML = `
-      <div class="fit-cta-group">
-        <button type="button" class="fit-cta-btn primary" id="btn-fit-projects">
-          <ion-icon name="folder-outline"></ion-icon>
-          <span>Explore All Projects</span>
-        </button>
-        <button type="button" class="fit-cta-btn primary" id="btn-fit-resume">
-          <ion-icon name="document-text-outline"></ion-icon>
-          <span>View Experience & Research</span>
-        </button>
-        <button type="button" class="fit-cta-btn secondary" id="btn-fit-contact">
-          <ion-icon name="mail-outline"></ion-icon>
-          <span>Contact Tisha</span>
-        </button>
-        <button type="button" class="fit-cta-btn secondary reset-fit-btn" id="btn-fit-reset">
-          <ion-icon name="refresh-outline"></ion-icon>
-          <span>Analyze Another Role</span>
-        </button>
-      </div>
-    `;
-
-    // Render results
     if (stateResults) {
       stateResults.innerHTML = `
         <div class="fit-results-header">
           <div class="fit-score-badge">
             <ion-icon name="shield-checkmark"></ion-icon>
-            <span>${matchScorePercentage}% Role Alignment • ${detectedRoleTitle}</span>
+            <span>${matchScorePercentage}% Role Alignment &bull; ${detectedRoleTitle}</span>
           </div>
-          <h3 class="h3 modal-title">Role Fit Assessment</h3>
+          <h3 class="modal-title">Role Fit Assessment</h3>
         </div>
 
         <div class="fit-pitch">
           <span class="fit-role-tag">${detectedRoleTitle}</span>
-          <h4 class="fit-pitch-headline">${pitchHeadline}</h4>
-          <p>${pitchBody}</p>
-
+          <h4 class="fit-pitch-headline">${selectedPitch.headline}</h4>
+          <p>${selectedPitch.body}</p>
           <ul class="fit-pitch-bullets">
-            ${domainBulletPoints.map(bp => `<li><ion-icon name="checkmark-circle"></ion-icon><span>${bp}</span></li>`).join("")}
+            ${selectedPitch.bullets.map((bp) => `<li><ion-icon name="checkmark-circle"></ion-icon><span>${bp}</span></li>`).join("")}
           </ul>
-
-          ${growthHTML}
         </div>
 
         ${skillsHTML}
         ${researchHTML}
         ${projectsHTML}
         ${certsHTML}
-        ${ctaHTML}
+
+        <div class="fit-cta-group">
+          <button type="button" class="fit-cta-btn primary" id="btn-fit-projects">
+            <ion-icon name="folder-outline"></ion-icon>
+            <span>Explore Projects</span>
+          </button>
+          <button type="button" class="fit-cta-btn primary" id="btn-fit-resume">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span>View Experience</span>
+          </button>
+          <button type="button" class="fit-cta-btn secondary" id="btn-fit-contact">
+            <ion-icon name="mail-outline"></ion-icon>
+            <span>Contact Tisha</span>
+          </button>
+          <button type="button" class="fit-cta-btn secondary" id="btn-fit-reset">
+            <ion-icon name="refresh-outline"></ion-icon>
+            <span>Analyze Another</span>
+          </button>
+        </div>
       `;
 
-      // Helper function for tab switching
-      function navigateToTab(pageName) {
+      const scrollToSection = (id) => {
         if (closeBtn) closeBtn.click();
-        const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
-        const targetBtn = navLinks.find(
-          (el) => el.textContent.trim().toLowerCase() === pageName.toLowerCase()
-        );
-        if (targetBtn) {
-          targetBtn.click();
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.getElementById("btn-fit-projects")?.addEventListener("click", () => scrollToSection("projects"));
+      document.getElementById("btn-fit-resume")?.addEventListener("click", () => scrollToSection("experience"));
+      document.getElementById("btn-fit-contact")?.addEventListener("click", () => scrollToSection("contact"));
+      document.getElementById("btn-fit-reset")?.addEventListener("click", () => {
+        if (stateResults) stateResults.classList.remove("active");
+        if (stateInput) stateInput.classList.add("active");
+        if (textarea) {
+          textarea.value = "";
+          textarea.focus();
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      // Hook up action buttons
-      const btnProjects = document.getElementById("btn-fit-projects");
-      const btnResume = document.getElementById("btn-fit-resume");
-      const btnContact = document.getElementById("btn-fit-contact");
-      const btnReset = document.getElementById("btn-fit-reset");
-
-      if (btnProjects) btnProjects.addEventListener("click", () => navigateToTab("projects"));
-      if (btnResume) btnResume.addEventListener("click", () => navigateToTab("resume"));
-      if (btnContact) btnContact.addEventListener("click", () => navigateToTab("contact"));
-      if (btnReset) {
-        btnReset.addEventListener("click", () => {
-          stateResults.classList.remove("active");
-          stateInput.classList.add("active");
-          if (textarea) {
-            textarea.value = "";
-            textarea.focus();
-          }
-        });
-      }
+      });
     }
   }
 }
 
+// ==========================================
+// 5. BOOTSTRAP APP
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  window.initInViewAnimations();
+  loadResume();
+  loadProjects();
+  loadCertificates();
+  initOptionalMap();
+  initContactForm();
+  initRecruiterFitAnalyzer();
+});
