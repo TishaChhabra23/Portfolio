@@ -186,6 +186,9 @@ function renderTimeline(listEl, items, accentColor) {
     .join("");
 }
 
+const PROJECTS_INITIAL_LIMIT = 3;
+const CERTS_INITIAL_LIMIT = 4;
+
 async function loadProjects() {
   try {
     const res = await fetch("./projects.json?t=" + Date.now());
@@ -193,44 +196,77 @@ async function loadProjects() {
     const projects = await res.json();
     window.globalProjects = projects;
 
-    const grid = document.getElementById("projects-grid");
-    if (!grid) return;
+    let projectsExpanded = false;
+    const toggleWrap = document.getElementById("projects-toggle-wrap");
+    const toggleBtn = document.getElementById("toggle-projects-btn");
+    const toggleLabel = document.getElementById("toggle-projects-label");
+    const toggleIcon = document.getElementById("toggle-projects-icon");
 
-    grid.innerHTML = projects
-      .map(
-        (proj, idx) => `
-      <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="group glass-surface rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1.5 hover:border-white/25 transition-all duration-300 [animation:animationIn_0.8s_ease-out_${0.08 * (idx + 1)}s_both] animate-on-scroll">
-        <div class="relative h-48 overflow-hidden bg-zinc-900">
-          <img src="${proj.image}" alt="${proj.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e11] via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md border border-white/10 text-zinc-200">
-            ${proj.category}
-          </span>
-        </div>
+    const render = () => {
+      const grid = document.getElementById("projects-grid");
+      if (!grid) return;
 
-        <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 mb-2">
-              <time datetime="${proj.datetime || ""}">${proj.date}</time>
-              <iconify-icon icon="solar:arrow-right-up-linear" class="w-4 h-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></iconify-icon>
+      const visibleProjects = projectsExpanded ? projects : projects.slice(0, PROJECTS_INITIAL_LIMIT);
+
+      grid.innerHTML = visibleProjects
+        .map(
+          (proj, idx) => `
+        <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="group glass-surface rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1.5 hover:border-white/25 transition-all duration-300 [animation:animationIn_0.8s_ease-out_${0.08 * ((idx % 3) + 1)}s_both] animate-on-scroll">
+          <div class="relative h-48 overflow-hidden bg-zinc-900">
+            <img src="${proj.image}" alt="${proj.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e11] via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md border border-white/10 text-zinc-200">
+              ${proj.category}
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 mb-2">
+                <time datetime="${proj.datetime || ""}">${proj.date}</time>
+                <iconify-icon icon="solar:arrow-right-up-linear" class="w-4 h-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></iconify-icon>
+              </div>
+              <h3 class="text-lg font-medium font-geist text-white group-hover:text-emerald-300 transition-colors mb-2">${proj.title}</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed line-clamp-3">${proj.description}</p>
             </div>
-            <h3 class="text-lg font-medium font-geist text-white group-hover:text-emerald-300 transition-colors mb-2">${proj.title}</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed line-clamp-3">${proj.description}</p>
-          </div>
 
-          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/5">
-            ${(proj.tags || [])
-              .slice(0, 4)
-              .map((tag) => `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.04] border border-white/10 text-zinc-300">${tag}</span>`)
-              .join("")}
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/5">
+              ${(proj.tags || [])
+                .slice(0, 4)
+                .map((tag) => `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.04] border border-white/10 text-zinc-300">${tag}</span>`)
+                .join("")}
+            </div>
           </div>
-        </div>
-      </a>
-    `
-      )
-      .join("");
+        </a>
+      `
+        )
+        .join("");
 
-    window.initInViewAnimations("#projects-grid .animate-on-scroll");
+      window.initInViewAnimations("#projects-grid .animate-on-scroll");
+
+      if (toggleWrap && toggleLabel && toggleIcon) {
+        if (projects.length > PROJECTS_INITIAL_LIMIT) {
+          toggleWrap.classList.remove("hidden");
+          const remaining = projects.length - PROJECTS_INITIAL_LIMIT;
+          toggleLabel.textContent = projectsExpanded ? "Show Less Projects" : `View More Projects (${remaining} more)`;
+          toggleIcon.setAttribute("icon", projectsExpanded ? "solar:alt-arrow-up-linear" : "solar:alt-arrow-down-linear");
+        } else {
+          toggleWrap.classList.add("hidden");
+        }
+      }
+    };
+
+    render();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        projectsExpanded = !projectsExpanded;
+        render();
+        if (!projectsExpanded) {
+          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    }
   } catch (err) {
     console.error("Error loading projects.json:", err);
   }
@@ -243,21 +279,63 @@ async function loadCertificates() {
     const certs = await res.json();
     window.globalCertificates = certs;
 
-    renderCertificates(certs);
-    initCertificateFilters(certs);
+    let currentFilteredCerts = certs;
+    let certsExpanded = false;
+
+    const toggleWrap = document.getElementById("certs-toggle-wrap");
+    const toggleBtn = document.getElementById("toggle-certs-btn");
+    const toggleLabel = document.getElementById("toggle-certs-label");
+    const toggleIcon = document.getElementById("toggle-certs-icon");
+
+    const renderView = () => {
+      renderCertificates(currentFilteredCerts, certsExpanded);
+
+      if (toggleWrap && toggleLabel && toggleIcon) {
+        if (currentFilteredCerts.length > CERTS_INITIAL_LIMIT) {
+          toggleWrap.classList.remove("hidden");
+          const remaining = currentFilteredCerts.length - CERTS_INITIAL_LIMIT;
+          toggleLabel.textContent = certsExpanded
+            ? "Show Less Certificates"
+            : `View More Certificates (${remaining} more)`;
+          toggleIcon.setAttribute("icon", certsExpanded ? "solar:alt-arrow-up-linear" : "solar:alt-arrow-down-linear");
+        } else {
+          toggleWrap.classList.add("hidden");
+        }
+      }
+    };
+
+    renderView();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        certsExpanded = !certsExpanded;
+        renderView();
+        if (!certsExpanded) {
+          document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    }
+
+    initCertificateFilters(certs, (filtered) => {
+      currentFilteredCerts = filtered;
+      certsExpanded = false;
+      renderView();
+    });
   } catch (err) {
     console.error("Error loading certificates.json:", err);
   }
 }
 
-function renderCertificates(certs) {
+function renderCertificates(certs, expanded = false) {
   const grid = document.getElementById("certificates-grid");
   const badge = document.getElementById("cert-count-badge");
   if (!grid) return;
 
   if (badge) badge.textContent = `(${certs.length})`;
 
-  grid.innerHTML = certs
+  const visibleCerts = expanded ? certs : certs.slice(0, CERTS_INITIAL_LIMIT);
+
+  grid.innerHTML = visibleCerts
     .map(
       (cert) => `
     <a href="${cert.link}" target="_blank" rel="noopener noreferrer" data-category="${(cert.category || "").toLowerCase()}" class="group glass-surface rounded-2xl overflow-hidden flex flex-col hover:-translate-y-1 hover:border-white/25 transition-all duration-300">
@@ -278,7 +356,7 @@ function renderCertificates(certs) {
     .join("");
 }
 
-function initCertificateFilters(allCerts) {
+function initCertificateFilters(allCerts, onFilterChange) {
   const filterBtns = document.querySelectorAll("#cert-filters .cert-filter-btn");
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -291,7 +369,11 @@ function initCertificateFilters(allCerts) {
           ? allCerts
           : allCerts.filter((c) => (c.category || "").toLowerCase() === filter);
 
-      renderCertificates(filtered);
+      if (onFilterChange) {
+        onFilterChange(filtered);
+      } else {
+        renderCertificates(filtered, false);
+      }
     });
   });
 }
